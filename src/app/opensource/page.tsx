@@ -4,6 +4,8 @@ import {
   contributions,
   contributionsSource,
   llvmOrg,
+  reviews,
+  reviewsSource,
   type ContributionStatus,
 } from "@/data/contribs";
 import Footer from "@/components/sections/footer";
@@ -11,13 +13,13 @@ import Footer from "@/components/sections/footer";
 export const metadata: Metadata = {
   title: "Open source",
   description:
-    "LLVM GitHub org member and author of pull requests across MLIR, LLVM backends, Clang, and libc.",
+    "LLVM GitHub org member, author and reviewer of pull requests across MLIR, LLVM backends, Clang, and libc.",
   alternates: { canonical: "/opensource" },
   openGraph: {
     type: "website",
     title: "Open source — Prashanth T.",
     description:
-      "LLVM GitHub org member and author of pull requests across MLIR, LLVM backends, Clang, and libc.",
+      "LLVM GitHub org member, author and reviewer of pull requests across MLIR, LLVM backends, Clang, and libc.",
     url: "/opensource",
     siteName: "Prashanth T., Portfolio",
     locale: "en_US",
@@ -35,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Open source — Prashanth T.",
     description:
-      "LLVM GitHub org member and author of pull requests across MLIR, LLVM backends, Clang, and libc.",
+      "LLVM GitHub org member, author and reviewer of pull requests across MLIR, LLVM backends, Clang, and libc.",
     creator: "@StarOne01",
     images: [
       {
@@ -76,6 +78,15 @@ const statusStyles: Record<
 const merged = contributions.filter((c) => c.status === "merged").length;
 const open = contributions.filter((c) => c.status === "open").length;
 const closed = contributions.filter((c) => c.status === "closed").length;
+
+const reviewsMerged = reviews.filter((r) => r.status === "merged").length;
+const reviewsOpen = reviews.filter((r) => r.status === "open").length;
+
+const reviewLabels: Record<ContributionStatus, string> = {
+  merged: "merged",
+  open: "open",
+  closed: "closed",
+};
 
 const dates = contributions.map((c) => c.date).sort();
 const since = dates[0];
@@ -140,10 +151,11 @@ export default function OpenSourcePage() {
           </h1>
 
           <p className="mt-6 max-w-xl text-base leading-relaxed text-dim sm:text-lg">
-            Pull requests I&apos;ve written in llvm/llvm-project: MLIR loop and
-            vector work, NVPTX and X86 lowering, Clang diagnostics, and the libc
-            POSIX docs.
+            Pull requests I&apos;ve written in llvm/llvm-project: MLIR loop
+            peeling, vector lowering and masking, NVPTX rounding intrinsics and
+            v2i32 lowering, Clang diagnostics, and the libc POSIX docs.
             {llvmOrg.member && " I'm a member of the llvm GitHub organization."}{" "}
+            I also review other contributors&apos; changes across the project.
             Every entry links to the review.
           </p>
 
@@ -205,6 +217,15 @@ export default function OpenSourcePage() {
                 </a>
               </li>
             ))}
+            <li key="reviews" className="shrink-0">
+              <a
+                href="#reviews"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-edge px-3 font-mono text-[9px] uppercase tracking-[0.16em] text-dim transition-colors hover:border-accent hover:text-accent"
+              >
+                Reviewed
+                <span className="text-faint">({reviews.length})</span>
+              </a>
+            </li>
           </ul>
         </div>
       </nav>
@@ -294,6 +315,99 @@ export default function OpenSourcePage() {
           </section>
         );
       })}
+
+      <section
+        id="reviews"
+        aria-labelledby="reviews-heading"
+        className="border-b border-edge"
+      >
+        <div className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 md:py-16">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
+                // review log
+              </p>
+              <h2
+                id="reviews-heading"
+                className="mt-3 font-display text-2xl font-medium tracking-tight text-ink"
+              >
+                Reviewed upstream.
+              </h2>
+            </div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-faint">
+              {reviews.length} reviews
+              <span aria-hidden className="px-1.5 text-accent/70">
+                ·
+              </span>
+              {reviewsMerged} merged
+              <span aria-hidden className="px-1.5 text-accent/70">
+                ·
+              </span>
+              {reviewsOpen} open
+            </p>
+          </div>
+
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-dim">
+            Pull requests by other contributors that I&apos;ve reviewed in
+            llvm/llvm-project. Status reflects the PR today.
+          </p>
+
+          <ul className="mt-7 border-t border-edge">
+            {reviews.map((review) => {
+              const style = statusStyles[review.status];
+              return (
+                <li key={review.number} className="border-b border-edge">
+                  <a
+                    href={review.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group grid grid-cols-[1fr_auto] gap-x-4 gap-y-1.5 py-4 sm:grid-cols-[6.5rem_1fr_auto_auto] sm:items-baseline sm:gap-5"
+                  >
+                    <time
+                      dateTime={review.date}
+                      className="order-1 font-mono text-[10px] uppercase tracking-[0.16em] text-faint sm:order-none"
+                    >
+                      {formatDate(review.date)}
+                    </time>
+
+                    <span className="order-3 col-span-2 flex min-w-0 items-baseline gap-2 text-sm leading-relaxed text-dim transition-colors group-hover:text-ink sm:order-none sm:col-span-1">
+                      <span className="shrink-0 font-mono text-[11px] text-faint">
+                        #{review.number}
+                      </span>
+                      <span>{review.title}</span>
+                    </span>
+
+                    <span className="order-4 font-mono text-[10px] text-faint sm:order-none">
+                      @{review.author}
+                    </span>
+
+                    <span className="order-2 justify-self-end sm:order-none sm:justify-self-start">
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-sm border px-2 py-1 font-mono text-[9px] uppercase tracking-[0.16em] ${style.box} ${style.text}`}
+                      >
+                        <span
+                          aria-hidden
+                          className={`h-1 w-1 rounded-full ${style.dot}`}
+                        />
+                        {reviewLabels[review.status]}
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+
+          <a
+            href={reviewsSource}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-flex min-h-[44px] items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-accent underline-offset-4 hover:underline"
+          >
+            Review history on GitHub <span aria-hidden>↗</span>
+          </a>
+        </div>
+      </section>
 
       <section>
         <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8">

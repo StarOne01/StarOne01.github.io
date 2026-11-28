@@ -3,6 +3,7 @@ import {
   contributionGroups,
   contributions,
   llvmOrg,
+  reviews,
   type ContributionStatus,
 } from "@/data/contribs";
 import SectionHeader from "@/components/ui/section-header";
@@ -59,13 +60,14 @@ export default function OpenSource() {
           index="03"
           eyebrow="Open source"
           title={<>Upstream log.</>}
-          description="A short record of pull requests merged into llvm/llvm-project. The full review trail lives on the open-source page."
+          description="A short record of pull requests merged into llvm/llvm-project, plus what I've been reviewing. The full trail lives on the open-source page."
         />
 
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-y border-edge py-3 font-mono text-[10px] uppercase tracking-[0.18em]">
           <p className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span className="text-accent">{merged.length} merged</span>
             <span className="text-dim">{open.length} in review</span>
+            <span className="text-dim">{reviews.length} reviewed</span>
             {llvmOrg.member && (
               <span className="inline-flex items-center gap-1.5 text-accent">
                 <span aria-hidden className="h-1 w-1 rounded-full bg-accent" />
@@ -77,7 +79,7 @@ export default function OpenSource() {
             href="/opensource"
             className="group inline-flex items-center gap-2 text-accent transition-colors hover:text-ink"
           >
-            All {contributions.length} pull requests
+            All {contributions.length} PRs · {reviews.length} reviews
             <span
               aria-hidden
               className="transition-transform group-hover:translate-x-0.5"
