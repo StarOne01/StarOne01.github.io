@@ -227,7 +227,6 @@ const jsonLd = {
         .map((e) => ({
           "@type": "Organization",
           name: e.company,
-          description: e.description,
         })),
       sameAs: [site.socials.linkedin.href, site.socials.github.href],
     },
