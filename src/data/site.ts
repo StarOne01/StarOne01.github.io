@@ -22,6 +22,9 @@ export const site = {
   },
   nav: [
     { label: "Work", id: "work" },
+    { label: "Open Source", id: "opensource" },
+    { label: "Experience", id: "experience" },
+    { label: "Stack", id: "stack" },
     { label: "Contact", id: "contact" },
   ],
 } as const;
@@ -141,5 +144,12 @@ export const featuredWork: readonly WorkItem[] = [
     tag: "Fine-Tuning",
     description:
       "Fine-tuned a character-consistent language model via supervised fine-tuning, iterating on training data quality and debugging a QLoRA NaN loss down to root cause.",
+  },
+  {
+    name: "bfloat16",
+    tag: "Open Source · Numerics",
+    description:
+      "A lightweight C++ implementation of Google Brain's bfloat16 format. Same 8-bit exponent as FP32 with a 7-bit mantissa, the number format ML hardware actually speaks.",
+    href: "https://github.com/StarOne01/bfloat16",
   },
 ];
