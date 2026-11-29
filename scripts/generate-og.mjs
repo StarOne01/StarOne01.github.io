@@ -2,7 +2,7 @@
 /**
  * Renders public/opensource-og.png — the 1200x630 link-preview card for
  * /opensource. Runs before `next build` so the merged/in-review counts stay
- * in sync with the daily contribution sync.
+ * in sync with the monthly contribution sync.
  *
  *   node scripts/generate-og.mjs
  */

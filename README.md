@@ -61,7 +61,7 @@ Also: **[PhraseNuX](https://github.com/StarOne01/PhraseNuX)**, a C++ CLI passwor
 Member of the llvm GitHub organization. Backend and codegen (X86 _Float16), frontend (Clang Sema diagnostic), and libc docs. Tracking toward MLIR.
 
 - `llvm/llvm-project`: profile pinned, all reviews public on GitHub.
-- Contribution log: generated from the GitHub API by `scripts/sync-contribs.mjs` and refreshed on every deploy (plus a daily scheduled build).
+- Contribution log: generated from the GitHub API by `scripts/sync-contribs.mjs` and refreshed on every deploy (plus a monthly scheduled build).
 
 **Other**
 - `StarOne01/bfloat16`: bfloat16 in C++

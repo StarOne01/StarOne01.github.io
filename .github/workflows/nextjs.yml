@@ -12,9 +12,9 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-  # Refresh the contribution list from the GitHub API every day.
+  # Refresh the contribution list from the GitHub API once a month.
   schedule:
-    - cron: "17 3 * * *"
+    - cron: "17 3 1 * *"
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:

@@ -4,8 +4,8 @@ import {
   contributions,
   contributionsSource,
   llvmOrg,
-  reviews,
-  reviewsSource,
+  reviewRequests,
+  reviewRequestsSource,
   type ContributionStatus,
 } from "@/data/contribs";
 import Footer from "@/components/sections/footer";
@@ -79,8 +79,12 @@ const merged = contributions.filter((c) => c.status === "merged").length;
 const open = contributions.filter((c) => c.status === "open").length;
 const closed = contributions.filter((c) => c.status === "closed").length;
 
-const reviewsMerged = reviews.filter((r) => r.status === "merged").length;
-const reviewsOpen = reviews.filter((r) => r.status === "open").length;
+const reviewRequestsMerged = reviewRequests.filter(
+  (r) => r.status === "merged"
+).length;
+const reviewRequestsOpen = reviewRequests.filter(
+  (r) => r.status === "open"
+).length;
 
 const reviewLabels: Record<ContributionStatus, string> = {
   merged: "merged",
@@ -219,11 +223,11 @@ export default function OpenSourcePage() {
             ))}
             <li key="reviews" className="shrink-0">
               <a
-                href="#reviews"
+                href="#review-requests"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-edge px-3 font-mono text-[9px] uppercase tracking-[0.16em] text-dim transition-colors hover:border-accent hover:text-accent"
               >
-                Reviewed
-                <span className="text-faint">({reviews.length})</span>
+                Requested
+                <span className="text-faint">({reviewRequests.length})</span>
               </a>
             </li>
           </ul>
@@ -317,68 +321,68 @@ export default function OpenSourcePage() {
       })}
 
       <section
-        id="reviews"
-        aria-labelledby="reviews-heading"
+        id="review-requests"
+        aria-labelledby="review-requests-heading"
         className="border-b border-edge"
       >
         <div className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 md:py-16">
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
-                // review log
+                // review requests
               </p>
               <h2
-                id="reviews-heading"
+                id="review-requests-heading"
                 className="mt-3 font-display text-2xl font-medium tracking-tight text-ink"
               >
-                Reviewed upstream.
+                Requested my review.
               </h2>
             </div>
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-faint">
-              {reviews.length} reviews
+              {reviewRequests.length} requests
               <span aria-hidden className="px-1.5 text-accent/70">
                 ·
               </span>
-              {reviewsMerged} merged
+              {reviewRequestsMerged} merged
               <span aria-hidden className="px-1.5 text-accent/70">
                 ·
               </span>
-              {reviewsOpen} open
+              {reviewRequestsOpen} open
             </p>
           </div>
 
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-dim">
-            Pull requests by other contributors that I&apos;ve reviewed in
+            Pull requests by other contributors where my review was requested in
             llvm/llvm-project. Status reflects the PR today.
           </p>
 
           <ul className="mt-7 border-t border-edge">
-            {reviews.map((review) => {
-              const style = statusStyles[review.status];
+            {reviewRequests.map((request) => {
+              const style = statusStyles[request.status];
               return (
-                <li key={review.number} className="border-b border-edge">
+                <li key={request.number} className="border-b border-edge">
                   <a
-                    href={review.url}
+                    href={request.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group grid grid-cols-[1fr_auto] gap-x-4 gap-y-1.5 py-4 sm:grid-cols-[6.5rem_1fr_auto_auto] sm:items-baseline sm:gap-5"
                   >
                     <time
-                      dateTime={review.date}
+                      dateTime={request.date}
                       className="order-1 font-mono text-[10px] uppercase tracking-[0.16em] text-faint sm:order-none"
                     >
-                      {formatDate(review.date)}
+                      {formatDate(request.date)}
                     </time>
 
                     <span className="order-3 col-span-2 flex min-w-0 items-baseline gap-2 text-sm leading-relaxed text-dim transition-colors group-hover:text-ink sm:order-none sm:col-span-1">
                       <span className="shrink-0 font-mono text-[11px] text-faint">
-                        #{review.number}
+                        #{request.number}
                       </span>
-                      <span>{review.title}</span>
+                      <span>{request.title}</span>
                     </span>
 
                     <span className="order-4 font-mono text-[10px] text-faint sm:order-none">
-                      @{review.author}
+                      @{request.author}
                     </span>
 
                     <span className="order-2 justify-self-end sm:order-none sm:justify-self-start">
@@ -389,7 +393,7 @@ export default function OpenSourcePage() {
                           aria-hidden
                           className={`h-1 w-1 rounded-full ${style.dot}`}
                         />
-                        {reviewLabels[review.status]}
+                        {reviewLabels[request.status]}
                       </span>
                     </span>
                   </a>
@@ -399,12 +403,12 @@ export default function OpenSourcePage() {
           </ul>
 
           <a
-            href={reviewsSource}
+            href={reviewRequestsSource}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-8 inline-flex min-h-[44px] items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-accent underline-offset-4 hover:underline"
           >
-            Review history on GitHub <span aria-hidden>↗</span>
+            Review activity on GitHub <span aria-hidden>↗</span>
           </a>
         </div>
       </section>
