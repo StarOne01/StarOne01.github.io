@@ -58,6 +58,8 @@ export type ExperienceItem = {
   period: string;
   status: "active" | "upcoming" | "development" | "ongoing" | "past";
   href?: string;
+  linkLabel?: string;
+  description: string;
 };
 
 export const experience: readonly ExperienceItem[] = [
@@ -67,6 +69,8 @@ export const experience: readonly ExperienceItem[] = [
     period: "In production",
     status: "active" as const,
     href: "https://movieslikethis.starone01.me",
+    description:
+      "The films that stay with you. Not “more sci-fi.” Not “another action movie.” Same feeling, different film: matched by emotional experience, not genre.",
   },
   {
     role: "Founder",
@@ -74,6 +78,8 @@ export const experience: readonly ExperienceItem[] = [
     period: "Present",
     status: "active" as const,
     href: "https://softwares.primesoma.com",
+    description:
+      "Coimbatore-based agency funding other ventures. High-end web projects, custom AI agent systems (WhatsApp bots), and enterprise software for real estate, studios, and manufacturing.",
   },
   {
     role: "Open Source Contributor",
@@ -81,18 +87,25 @@ export const experience: readonly ExperienceItem[] = [
     period: "Ongoing",
     status: "ongoing" as const,
     href: "/opensource",
+    linkLabel: "PR log",
+    description:
+      "Member of the llvm GitHub org. MLIR SCF loop peeling and specialization, vector lowering fixes, NVPTX and X86 backend work, a Clang Sema diagnostic, and libc POSIX docs.",
   },
   {
     role: "Founder",
     company: "primesoma",
     period: "Past",
     status: "past" as const,
+    description:
+      "Vertically integrated wellness ecosystem, food, groceries, farms, fitness, health. Owning the entire stack end-to-end.",
   },
   {
     role: "Founding Engineer",
     company: "Medclara",
     period: "Past",
     status: "past" as const,
+    description:
+      "Founding engineer and technical lead. IndicConformer ASR plus a fine-tuned Gemma model for clinical notes, covering architecture, infra, and compliance solo.",
   },
 ] as const;
 
