@@ -4,7 +4,7 @@ import SectionHeader from "@/components/ui/section-header";
 function Item({ item }: { item: StackItem }) {
   if (typeof item === "string") {
     return (
-      <li className="flex items-baseline gap-2 font-mono text-[13px] text-dim">
+      <li className="flex items-baseline gap-2 font-mono text-[13px] text-ink">
         <span aria-hidden className="text-edge">–</span>
         {item}
       </li>
