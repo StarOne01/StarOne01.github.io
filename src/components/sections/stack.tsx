@@ -11,7 +11,7 @@ function Item({ item }: { item: StackItem }) {
     );
   }
   return (
-    <li className="flex items-baseline gap-2 font-mono text-[13px] text-dim">
+    <li className="flex items-baseline gap-2 font-mono text-[13px] text-ink">
       <span aria-hidden className="text-edge">–</span>
       <span className="text-ink">{item.name}</span>
       {item.fav && (

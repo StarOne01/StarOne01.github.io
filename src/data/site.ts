@@ -42,7 +42,7 @@ export const expertise = [
   {
     title: "ML Systems & Inference",
     description:
-      "Local LLM inference and deployment of open models in production. Fine-tuning (SFT, QLoRA) with hands-on failure-mode debugging, and CUDA fundamentals in progress.",
+      "Local LLM inference and deployment of open models in production. Fine-tuning (SFT, QLoRA) with hands-on failure-mode debugging, and CUDA fundamentals.",
   },
   {
     title: "Embeddings & Retrieval",
