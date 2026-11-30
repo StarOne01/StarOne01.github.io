@@ -21,7 +21,6 @@ export const site = {
     x: { label: "X", value: "@iamstarone01", href: "https://x.com/iamstarone01" },
   },
   nav: [
-    { label: "Work", id: "work" },
     { label: "Open Source", id: "opensource" },
     { label: "Experience", id: "experience" },
     { label: "Stack", id: "stack" },
@@ -113,9 +112,9 @@ export type StackItem = string | { name: string; fav?: boolean; note?: string };
 
 export const stack: Record<string, readonly StackItem[]> = {
   Languages: ["Go", "Python", { name: "C++", fav: true }, "TypeScript / Next.js"],
-  "Systems & Compilers": ["LLVM", { name: "MLIR", note: "in progress" }, "Compilers", "System Design", { name: "CUDA", note: "in progress" }],
-  "ML / AI": ["SFT / QLoRA", "ASR Pipelines", "Embeddings", "RAG"],
-  "Infra & Data": ["AWS", "GCP", "PostgreSQL", "Qdrant", "Fedora"],
+  "Systems & Compilers": ["LLVM", { name: "MLIR", note: "in progress" }, { name: "IREE", note: "in progress" }, "Compilers", "Local inference", { name: "CUDA", note: "in progress" }],
+  "ML / AI": ["SFT / QLoRA", "ASR Pipelines", "Embeddings", "RAG", "PyTorch"],
+  "Infra & Data": ["AWS", "GCP", "PostgreSQL", "Qdrant", "Docker", "Fedora"],
 };
 
 export type WorkItem = {

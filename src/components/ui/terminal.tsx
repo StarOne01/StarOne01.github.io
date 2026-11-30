@@ -8,7 +8,7 @@ const commands: Record<string, string> = {
   help: "available: about, work, stack, opensource, contact, whoami, ls, clear, sudo, exit",
   about: "Prashanth T. Systems Engineer. Coimbatore. Hardware-software gap: compilers, inference, and the systems underneath.",
   work: "Medclara (founding engineer, past) · MoviesLikeThis (live) · Sherlock SFT (fine-tuning).",
-  stack: "Go · Python · C++ (favorite) · TypeScript · LLVM/MLIR · QLoRA · Qdrant",
+  stack: "Go · Python · C++ (favorite) · TypeScript · LLVM/MLIR/IREE · local inference · QLoRA · Docker",
   contact: "ping@starone01.me  ·  linkedin.com/in/StarOne01  ·  github.com/StarOne01",
   opensource: "https://starone01.me/opensource — LLVM member; pull requests: MLIR, backends, Clang, libc",
   contribs: "https://starone01.me/opensource — LLVM member; pull requests: MLIR, backends, Clang, libc",

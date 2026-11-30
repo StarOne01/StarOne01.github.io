@@ -44,10 +44,10 @@ export default function Hero() {
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <a
-            href="#work"
+            href="#opensource"
             className="inline-flex min-h-[52px] items-center gap-2 rounded-sm bg-accent px-7 font-mono text-[11px] uppercase tracking-[0.18em] text-black transition-colors hover:bg-ink"
           >
-            View work
+            Open source
             <span aria-hidden>→</span>
           </a>
           <a

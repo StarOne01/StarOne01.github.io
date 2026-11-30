@@ -57,7 +57,7 @@ export default function OpenSource() {
     <section id="opensource" className="border-b border-edge">
       <div className="mx-auto w-full max-w-7xl scroll-mt-24 px-5 py-24 sm:px-8 md:py-32">
         <SectionHeader
-          index="03"
+          index="02"
           eyebrow="Open source"
           title={<>Upstream log.</>}
           description="A short record of pull requests merged into llvm/llvm-project, plus what I've been reviewing. The full trail lives on the open-source page."
