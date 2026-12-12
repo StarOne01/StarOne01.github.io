@@ -9,6 +9,7 @@ import {
   type ContributionStatus,
 } from "@/data/contribs";
 import Footer from "@/components/sections/footer";
+import { amdgpuFeature } from "@/data/featured";
 
 export const metadata: Metadata = {
   title: "Open source",
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/opensource" },
   openGraph: {
     type: "website",
-    title: "Open source — Prashanth T.",
+    title: "Open source · Prashanth T.",
     description:
       "LLVM GitHub org member working on AMDGPU GlobalISel register banking and FP combines, MLIR loop peeling, and LLVM backend fixes.",
     url: "/opensource",
@@ -29,13 +30,13 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: "image/png",
-        alt: "Sent upstream — Prashanth T.'s pull requests into llvm/llvm-project across AMDGPU, MLIR, NVPTX, X86, Clang, and libc.",
+        alt: "Sent upstream: Prashanth T.'s pull requests into llvm/llvm-project across AMDGPU, MLIR, NVPTX, X86, Clang, and libc.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Open source — Prashanth T.",
+    title: "Open source · Prashanth T.",
     description:
       "LLVM GitHub org member working on AMDGPU GlobalISel register banking and FP combines, MLIR loop peeling, and LLVM backend fixes.",
     creator: "@StarOne01",
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: "image/png",
-        alt: "Sent upstream — Prashanth T.'s pull requests into llvm/llvm-project across AMDGPU, MLIR, NVPTX, X86, Clang, and libc.",
+        alt: "Sent upstream: Prashanth T.'s pull requests into llvm/llvm-project across AMDGPU, MLIR, NVPTX, X86, Clang, and libc.",
       },
     ],
   },
@@ -79,7 +80,18 @@ const merged = contributions.filter((c) => c.status === "merged").length;
 const open = contributions.filter((c) => c.status === "open").length;
 const closed = contributions.filter((c) => c.status === "closed").length;
 
-const amdgpuItems = contributions.filter((c) => c.group === "amdgpu");
+const amdgpuContributions = contributions.filter((c) => c.group === "amdgpu");
+const amdgpuFeatured = amdgpuContributions.find(
+  (c) => c.number === amdgpuFeature.number
+);
+const amdgpuItems = amdgpuFeatured
+  ? [
+      amdgpuFeatured,
+      ...amdgpuContributions.filter(
+        (c) => c.number !== amdgpuFeatured.number
+      ),
+    ]
+  : amdgpuContributions;
 const amdgpuMerged = amdgpuItems.filter((c) => c.status === "merged").length;
 const amdgpuOpen = amdgpuItems.filter((c) => c.status === "open").length;
 
@@ -121,7 +133,7 @@ function monthYear(iso: string) {
   return monthFormat.format(new Date(`${iso}T00:00:00Z`));
 }
 
-const range = `${monthYear(since)} — ${monthYear(latest)}`;
+const range = `${monthYear(since)} to ${monthYear(latest)}`;
 
 const groupsWithItems = contributionGroups
   .map((group) => ({
@@ -138,14 +150,6 @@ export default function OpenSourcePage() {
           <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-dim">
             <span aria-hidden className="inline-block h-1.5 w-1.5 bg-accent" />
             <span>upstream / llvm-project</span>
-            <a
-              href="#amdgpu"
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-sm border border-accent/30 bg-accent/[0.06] px-2.5 text-[9px] tracking-[0.16em] text-accent transition-colors hover:border-accent sm:min-h-0 sm:px-2 sm:py-1"
-            >
-              <span aria-hidden className="h-1 w-1 rounded-full bg-accent" />
-              AMDGPU · GlobalISel
-              <span aria-hidden>↓</span>
-            </a>
             {llvmOrg.member && (
               <a
                 href={llvmOrg.url}
@@ -167,7 +171,7 @@ export default function OpenSourcePage() {
           </h1>
 
           <p className="mt-6 max-w-xl text-base leading-relaxed text-dim sm:text-lg">
-            Current focus: AMDGPU GlobalISel — register banking for divergent
+            Current focus: AMDGPU GlobalISel. Register banking for divergent
             phis and NaN-correct floating-point combines. Elsewhere in
             llvm/llvm-project: MLIR loop peeling, vector lowering and masking,
             NVPTX rounding intrinsics, Clang diagnostics, and the libc POSIX
@@ -245,8 +249,7 @@ export default function OpenSourcePage() {
                   id="amdgpu-heading"
                   className="max-w-xl font-display text-2xl font-medium uppercase leading-[1.02] tracking-[-0.01em] text-balance sm:text-3xl"
                 >
-                  Divergence meets the{" "}
-                  <span className="text-accent">register file</span>.
+                  Latest <span className="text-accent">work</span>.
                 </h2>
                 <p className="mt-3 max-w-xl text-sm leading-relaxed text-dim">
                   LLVM&apos;s GlobalISel pipeline has to respect the GPU&apos;s
@@ -266,19 +269,42 @@ export default function OpenSourcePage() {
                 <ol className="mt-2 border-t border-edge">
                   {amdgpuItems.map((pr) => {
                     const style = statusStyles[pr.status];
+                    const isFeatured = pr.number === amdgpuFeature.number;
                     return (
                       <li key={pr.number} className="border-b border-edge">
                         <a
                           href={pr.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group grid grid-cols-[auto_1fr_auto] items-baseline gap-3 py-3"
+                          className={`group grid grid-cols-[auto_1fr_auto] items-baseline gap-x-3 gap-y-1 py-3 ${
+                            isFeatured
+                              ? "border-l-2 border-accent bg-accent/[0.05] pl-3 pr-2"
+                              : ""
+                          }`}
                         >
-                          <span className="font-mono text-[10px] text-faint">
-                            #{pr.number}
+                          <span className="flex flex-col items-start gap-1">
+                            <span className="font-mono text-[10px] text-faint">
+                              #{pr.number}
+                            </span>
+                            {isFeatured && (
+                              <span className="border border-accent/30 bg-accent/[0.08] px-1 py-0.5 font-mono text-[8px] uppercase tracking-[0.16em] text-accent">
+                                focus
+                              </span>
+                            )}
                           </span>
-                          <span className="min-w-0 text-sm leading-snug text-dim transition-colors group-hover:text-accent">
-                            {pr.title}
+                          <span className="min-w-0">
+                            <span
+                              className={`block text-sm leading-snug transition-colors first-letter:uppercase group-hover:text-accent ${
+                                isFeatured ? "text-ink" : "text-dim"
+                              }`}
+                            >
+                              {pr.title}
+                            </span>
+                            {isFeatured && (
+                              <span className="mt-1 block text-xs leading-relaxed text-dim">
+                                {amdgpuFeature.blurb}
+                              </span>
+                            )}
                           </span>
                           <span
                             className={`inline-flex shrink-0 items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.16em] ${style.text}`}

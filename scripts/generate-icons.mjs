@@ -9,14 +9,14 @@
  *   public/icon-512.png        web app manifest
  *   public/icon-maskable-512.png  Android adaptive icon (80% safe zone)
  *
- * The mark is "01" — StarOne01's suffix and a binary nod — drawn from two
+ * The mark is "01", StarOne01's suffix and a binary nod, drawn from two
  * primitives: a silicon-ring zero and an accent block cursor as the one.
  * Everything is vector geometry, so this needs no fonts at runtime.
  * Requires ImageMagick (RSVG) for rasterising:
  *
  *   node scripts/generate-icons.mjs
  *
- * Icons are static assets, so this is a manual step — `next build` does not
+ * Icons are static assets, so this is a manual step; `next build` does not
  * run it.
  */
 
@@ -67,7 +67,7 @@ function buildSvg({ maskable = false } = {}) {
     ? `<g transform="translate(${C / 2} ${C / 2}) scale(0.84) translate(${-C / 2} ${-C / 2})">${mark}</g>`
     : mark;
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${C}" height="${C}" viewBox="0 0 ${C} ${C}" role="img" aria-label="Prashanth T. — 01 mark">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${C}" height="${C}" viewBox="0 0 ${C} ${C}" role="img" aria-label="Prashanth T. · 01 mark">
 <defs>
 <radialGradient id="glow" cx="0.78" cy="0.8" r="0.72">
 <stop offset="0" stop-color="${ACCENT}" stop-opacity="0.26"/>

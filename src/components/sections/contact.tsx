@@ -16,7 +16,7 @@ export default function Contact() {
         index="05"
         eyebrow="Uplink"
         title={<>Open to serious collaborations.</>}
-        description="Compilers, ML systems, tooling for real problems. Cold emails welcome — I read all of them."
+        description="Compilers, ML systems, tooling for real problems. Cold emails welcome. I read all of them."
       />
 
       <a

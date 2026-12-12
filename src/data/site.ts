@@ -112,7 +112,7 @@ export type StackItem = string | { name: string; fav?: boolean; note?: string };
 
 export const stack: Record<string, readonly StackItem[]> = {
   Languages: ["Go", "Python", { name: "C++", fav: true }, "TypeScript / Next.js"],
-  "Systems & Compilers": ["LLVM", "AMDGPU", "MLIR", "IREE", "Compilers", "Local inference", "CUDA"],
+  "Systems & Compilers": ["LLVM", "MLIR", "Compilers", "Local inference", "CUDA"],
   "ML / AI": ["SFT / QLoRA", "ASR Pipelines", "Embeddings", "RAG", "PyTorch"],
   "Infra & Data": ["AWS", "GCP", "PostgreSQL", "Qdrant", "Docker", "Fedora"],
 };

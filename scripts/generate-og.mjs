@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Renders public/opensource-og.png — the 1200x630 link-preview card for
+ * Renders public/opensource-og.png - the 1200x630 link-preview card for
  * /opensource. Runs before `next build` so the merged/in-review counts stay
  * in sync with the monthly contribution sync.
  *
@@ -49,7 +49,7 @@ const monthYear = new Intl.DateTimeFormat("en-GB", {
 });
 const range =
   dates.length > 0
-    ? `${monthYear.format(new Date(`${dates[0]}T00:00:00Z`))} — ${monthYear.format(
+    ? `${monthYear.format(new Date(`${dates[0]}T00:00:00Z`))} to ${monthYear.format(
         new Date(`${dates[dates.length - 1]}T00:00:00Z`)
       )}`
     : "";
@@ -241,7 +241,7 @@ const card = h(
           color: "rgba(237,235,226,0.74)",
         },
       },
-      "Pull requests into llvm/llvm-project — AMDGPU, MLIR, NVPTX, X86, Clang, and libc."
+      "Pull requests into llvm/llvm-project: AMDGPU, MLIR, NVPTX, X86, Clang, and libc."
     ),
     h(
       "div",
