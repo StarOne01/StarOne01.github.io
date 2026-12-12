@@ -10,12 +10,12 @@ export default function About() {
         title={<>Engineer where hardware meets software.</>}
       />
 
-      <div className="grid gap-10 md:grid-cols-[1fr_1.5fr] md:gap-16">
-        <p className="border-l border-accent/40 pl-6 font-display text-2xl leading-tight tracking-tight text-ink md:text-3xl">
+      <div className="grid gap-10 md:gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start lg:gap-16">
+        <p className="text-pretty border-l border-accent/40 pl-5 font-display text-[1.4rem] leading-tight tracking-tight text-ink sm:pl-6 sm:text-3xl">
           Final-year EEE student, self-taught from a phone via Termux, now building
           compilers, inference, and production AI.
         </p>
-        <p className="text-base leading-relaxed text-dim md:text-lg">
+        <p className="max-w-2xl text-pretty text-base leading-relaxed text-dim md:text-lg lg:max-w-none">
           {site.bio[1]}
         </p>
       </div>
@@ -28,7 +28,7 @@ export default function About() {
           {expertise.map((area, i) => (
             <li
               key={area.title}
-              className="grid gap-3 py-6 md:grid-cols-[auto_1fr_1.3fr] md:items-baseline md:gap-8 md:py-7"
+              className="grid grid-cols-[auto_1fr] items-baseline gap-x-3 gap-y-2 py-6 md:grid-cols-[auto_1fr_1.3fr] md:gap-8 md:py-7"
             >
               <span className="font-mono text-[11px] text-accent">
                 {String(i + 1).padStart(2, "0")}
@@ -36,7 +36,9 @@ export default function About() {
               <h3 className="font-display text-xl font-medium tracking-tight text-ink md:text-2xl">
                 {area.title}
               </h3>
-              <p className="text-sm leading-relaxed text-dim">{area.description}</p>
+              <p className="col-span-2 text-[15px] leading-relaxed text-dim md:col-span-1 md:text-sm">
+                {area.description}
+              </p>
             </li>
           ))}
         </ul>

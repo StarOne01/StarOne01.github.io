@@ -86,7 +86,6 @@ Member of the llvm GitHub organization. Backend and codegen (X86 _Float16), fron
 - Email: [ping@starone01.me](mailto:ping@starone01.me)
 - LinkedIn: [in/StarOne01](https://www.linkedin.com/in/StarOne01/)
 - GitHub: [@StarOne01](https://github.com/StarOne01)
-- X: [@iamstarone01](https://x.com/iamstarone01)
 - Portfolio: [starone01.me](https://starone01.me)
 
 ---

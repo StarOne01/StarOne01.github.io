@@ -230,8 +230,8 @@ export default function Nav() {
             {site.email}
           </a>
 
-          <div className="mt-6 grid grid-cols-3 gap-2">
-            {[site.socials.linkedin, site.socials.github, site.socials.x].map((social) => (
+          <div className="mt-6 grid grid-cols-2 gap-2">
+            {[site.socials.linkedin, site.socials.github].map((social) => (
               <a
                 key={social.label}
                 href={social.href}

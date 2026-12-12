@@ -6,7 +6,6 @@ const channels = [
   site.socials.email,
   site.socials.linkedin,
   site.socials.github,
-  site.socials.x,
 ];
 
 export default function Contact() {
@@ -36,7 +35,7 @@ export default function Contact() {
         </span>
       </a>
 
-      <div className="mt-10 grid grid-cols-1 gap-px border border-edge bg-edge sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-10 grid grid-cols-1 gap-px border border-edge bg-edge lg:grid-cols-3">
         {channels.map((c) => {
           const iconName = c.label.toLowerCase() as "email" | "linkedin" | "github" | "x";
           return (
