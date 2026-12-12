@@ -22,6 +22,18 @@ const OUT = path.join(process.cwd(), "src/data/contribs.ts");
 
 const groups = [
   {
+    id: "amdgpu",
+    label: "LLVM · AMDGPU",
+    blurb:
+      "GlobalISel register banking and NaN-correct floating-point combines for the AMDGPU backend.",
+  },
+  {
+    id: "nvptx",
+    label: "LLVM · NVPTX",
+    blurb:
+      "Rounding intrinsics for f16, bf16, f32, and f64, v2i32 bswap, and truncating stores.",
+  },
+  {
     id: "scf",
     label: "MLIR · SCF",
     blurb:
@@ -37,12 +49,6 @@ const groups = [
     id: "mlir",
     label: "MLIR · Core",
     blurb: "Cross-cutting MLIR changes and lowering fixes.",
-  },
-  {
-    id: "nvptx",
-    label: "LLVM · NVPTX",
-    blurb:
-      "Rounding intrinsics for f16, bf16, f32, and f64, v2i32 bswap, and truncating stores.",
   },
   {
     id: "x86",
@@ -70,6 +76,7 @@ function groupFor(title, labels = []) {
   const t = title.toLowerCase();
   const tags = new Set(labels.map((label) => label.name.toLowerCase()));
 
+  if (tags.has("backend:amdgpu") || t.includes("[amdgpu]")) return "amdgpu";
   if (tags.has("mlir:scf") || t.includes("[mlir][scf]")) return "scf";
   if (
     tags.has("mlir:vector") ||

@@ -60,7 +60,7 @@ export default function OpenSource() {
           index="02"
           eyebrow="Open source"
           title={<>Upstream log.</>}
-          description="A short record of pull requests merged into llvm/llvm-project, plus what I've been reviewing. The full trail lives on the open-source page."
+          description="A short record of pull requests into llvm/llvm-project — AMDGPU GlobalISel, MLIR, NVPTX — plus what I've been reviewing. The full trail lives on the open-source page."
         />
 
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-y border-edge py-3 font-mono text-[10px] uppercase tracking-[0.18em]">

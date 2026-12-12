@@ -2,7 +2,7 @@
 // Source: https://github.com/llvm/llvm-project/pulls?q=is%3Apr+author%3AStarOne01
 // Review requests: https://github.com/llvm/llvm-project/pulls?q=is%3Apr+reviewed-by%3AStarOne01
 // Membership: https://api.github.com/orgs/llvm/public_members/StarOne01
-// Synced: 2026-11-29
+// Synced: 2026-12-12
 
 export const contributionsSource = "https://github.com/llvm/llvm-project/pulls?q=is%3Apr+author%3AStarOne01";
 export const reviewRequestsSource = "https://github.com/llvm/llvm-project/pulls?q=is%3Apr+reviewed-by%3AStarOne01";
@@ -14,7 +14,7 @@ export const llvmOrg = {
 } as const;
 
 export type ContributionStatus = "merged" | "open" | "closed";
-export type ContributionGroupId = "scf" | "vector" | "mlir" | "nvptx" | "x86" | "clang" | "libc" | "other";
+export type ContributionGroupId = "amdgpu" | "nvptx" | "scf" | "vector" | "mlir" | "x86" | "clang" | "libc" | "other";
 
 export type Contribution = {
   number: number;
@@ -26,10 +26,11 @@ export type Contribution = {
 };
 
 export const contributionGroups = [
+  { id: "amdgpu", label: "LLVM · AMDGPU", blurb: "GlobalISel register banking and NaN-correct floating-point combines for the AMDGPU backend." },
+  { id: "nvptx", label: "LLVM · NVPTX", blurb: "Rounding intrinsics for f16, bf16, f32, and f64, v2i32 bswap, and truncating stores." },
   { id: "scf", label: "MLIR · SCF", blurb: "Loop peeling, canonicalization, and specialization in the structured control flow dialect." },
   { id: "vector", label: "MLIR · Vector", blurb: "Contraction and transpose lowering, VectorToSCF in-bounds checks, and mask verification." },
   { id: "mlir", label: "MLIR · Core", blurb: "Cross-cutting MLIR changes and lowering fixes." },
-  { id: "nvptx", label: "LLVM · NVPTX", blurb: "Rounding intrinsics for f16, bf16, f32, and f64, v2i32 bswap, and truncating stores." },
   { id: "x86", label: "LLVM · X86", blurb: "_Float16 lowering for FABS, FNEG, and FCOPYSIGN." },
   { id: "clang", label: "Clang · Sema", blurb: "Diagnostics for function-like macro references without parentheses." },
   { id: "libc", label: "libc · Docs", blurb: "POSIX header coverage for the libc implementation status docs." },
@@ -37,14 +38,16 @@ export const contributionGroups = [
 ] as const;
 
 export const contributions: readonly Contribution[] = [
+  { number: 249142, title: "skip max(min(x, K1), K0) -> fmed3 combine on NaN input", date: "2026-12-05", status: "open", group: "amdgpu", url: "https://github.com/llvm/llvm-project/pull/249142" },
+  { number: 242967, title: "promote lrint and llrint for bf16 and expand for f16", date: "2026-12-05", status: "merged", group: "nvptx", url: "https://github.com/llvm/llvm-project/pull/242967" },
+  { number: 240078, title: "Add support for lround and llround intrinsics for f16 and bf16", date: "2026-12-05", status: "merged", group: "nvptx", url: "https://github.com/llvm/llvm-project/pull/240078" },
+  { number: 247434, title: "enable TransferOpRewriter to handle masked operations", date: "2026-12-04", status: "merged", group: "mlir", url: "https://github.com/llvm/llvm-project/pull/247434" },
   { number: 245111, title: "reject vector.mask around transfer ops with vector element source", date: "2026-11-24", status: "merged", group: "vector", url: "https://github.com/llvm/llvm-project/pull/245111" },
   { number: 245025, title: "Add link to Getting Involved Guide in PR submission message", date: "2026-11-22", status: "open", group: "other", url: "https://github.com/llvm/llvm-project/pull/245025" },
-  { number: 242967, title: "promote lrint and llrint for bf16 and expand for f16", date: "2026-11-16", status: "open", group: "nvptx", url: "https://github.com/llvm/llvm-project/pull/242967" },
   { number: 242764, title: "Expand lrint and llrint for f32 and f64", date: "2026-11-16", status: "merged", group: "nvptx", url: "https://github.com/llvm/llvm-project/pull/242764" },
   { number: 240128, title: "Handle rank zero case in resolveAllTrueCreateMaskOp", date: "2026-11-13", status: "merged", group: "vector", url: "https://github.com/llvm/llvm-project/pull/240128" },
   { number: 240084, title: "refactor loop peeling logic to simplify unsigned and signed handling", date: "2026-11-09", status: "merged", group: "scf", url: "https://github.com/llvm/llvm-project/pull/240084" },
-  { number: 240078, title: "Add support for lround and llround intrinsics for f16 and bf16", date: "2026-11-08", status: "open", group: "nvptx", url: "https://github.com/llvm/llvm-project/pull/240078" },
-  { number: 239949, title: "put uniform constants used only by divergent phis in VGPR", date: "2026-11-07", status: "open", group: "other", url: "https://github.com/llvm/llvm-project/pull/239949" },
+  { number: 239949, title: "put uniform constants used only by divergent phis in VGPR", date: "2026-11-07", status: "open", group: "amdgpu", url: "https://github.com/llvm/llvm-project/pull/239949" },
   { number: 231940, title: "handle empty permutation in transpose", date: "2026-11-04", status: "merged", group: "vector", url: "https://github.com/llvm/llvm-project/pull/231940" },
   { number: 236046, title: "fix loop specialization crash when an scf.for result is used", date: "2026-11-01", status: "merged", group: "scf", url: "https://github.com/llvm/llvm-project/pull/236046" },
   { number: 229824, title: "fix contraction lowering crash on scalar results after folding a broadcast-like shape_cast", date: "2026-10-31", status: "closed", group: "vector", url: "https://github.com/llvm/llvm-project/pull/229824" },
@@ -90,15 +93,19 @@ export type ReviewRequest = {
 };
 
 export const reviewRequests: readonly ReviewRequest[] = [
-  { number: 245159, title: "Add peelForLoopLastIteration utility", author: "davidlerner96", date: "2026-11-26", status: "open", url: "https://github.com/llvm/llvm-project/pull/245159" },
+  { number: 251169, title: "Make the FAQ in GitHub greeter expandable", author: "banach-space", date: "2026-12-11", status: "merged", url: "https://github.com/llvm/llvm-project/pull/251169" },
+  { number: 249275, title: "Fix unrolling of scalable vector.gather", author: "Vaisman", date: "2026-12-09", status: "merged", url: "https://github.com/llvm/llvm-project/pull/249275" },
+  { number: 249200, title: "Keep the accumulator when unrolling vector.reduction", author: "Vaisman", date: "2026-12-08", status: "merged", url: "https://github.com/llvm/llvm-project/pull/249200" },
+  { number: 245159, title: "Add peelForLoopLastIteration utility", author: "davidlerner96", date: "2026-12-07", status: "open", url: "https://github.com/llvm/llvm-project/pull/245159" },
+  { number: 247241, title: "Flatten Xfers masked by `vector.mask`", author: "FedericoBruzzone", date: "2026-12-04", status: "merged", url: "https://github.com/llvm/llvm-project/pull/247241" },
+  { number: 230256, title: "Broadcast folding creates invalid scalar-result vector.contract", author: "atharvaajmera", date: "2026-12-02", status: "merged", url: "https://github.com/llvm/llvm-project/pull/230256" },
+  { number: 242590, title: "Fix vector.multi_reduction canonicalization operand order", author: "atharvaajmera", date: "2026-11-30", status: "merged", url: "https://github.com/llvm/llvm-project/pull/242590" },
   { number: 243140, title: "Check the parent reduction's kind and uses before folding", author: "mshahneo", date: "2026-11-20", status: "merged", url: "https://github.com/llvm/llvm-project/pull/243140" },
   { number: 242293, title: "Bail out on rank mismatch in transfer_read unroll", author: "awayzjj", date: "2026-11-18", status: "merged", url: "https://github.com/llvm/llvm-project/pull/242293" },
   { number: 231337, title: "Dispatch contraction lowering on iterator type (NFC)", author: "FedericoBruzzone", date: "2026-11-18", status: "merged", url: "https://github.com/llvm/llvm-project/pull/231337" },
-  { number: 242590, title: "Fix vector.multi_reduction canonicalization operand order", author: "atharvaajmera", date: "2026-11-17", status: "merged", url: "https://github.com/llvm/llvm-project/pull/242590" },
   { number: 241838, title: "Read the written tile of a `scf.forall` through block arg", author: "FedericoBruzzone", date: "2026-11-17", status: "merged", url: "https://github.com/llvm/llvm-project/pull/241838" },
   { number: 234638, title: "Allow 0-D vector acc/res in `vector.contract`", author: "FedericoBruzzone", date: "2026-11-10", status: "merged", url: "https://github.com/llvm/llvm-project/pull/234638" },
   { number: 239256, title: "Fix minor typos in mlir/docs", author: "smlobo", date: "2026-11-07", status: "merged", url: "https://github.com/llvm/llvm-project/pull/239256" },
-  { number: 230256, title: "Broadcast folding creates invalid scalar-result vector.contract", author: "atharvaajmera", date: "2026-10-30", status: "merged", url: "https://github.com/llvm/llvm-project/pull/230256" },
   { number: 230458, title: "Document dimension kinds in `vector.contract` (NFC)", author: "FedericoBruzzone", date: "2026-10-14", status: "merged", url: "https://github.com/llvm/llvm-project/pull/230458" },
   { number: 122497, title: "stub out pthread.h support", author: "nickdesaulniers", date: "2025-01-14", status: "merged", url: "https://github.com/llvm/llvm-project/pull/122497" },
 ];

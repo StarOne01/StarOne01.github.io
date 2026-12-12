@@ -32,7 +32,7 @@ export const expertise = [
   {
     title: "Compilers & LLVM",
     description:
-      "Member of the llvm GitHub org. Merged work across MLIR SCF loop peeling and specialization, vector lowering fixes, the NVPTX and X86 backends, a Clang Sema diagnostic, and libc POSIX docs.",
+      "Member of the llvm GitHub org. AMDGPU GlobalISel register banking and floating-point combines, MLIR SCF loop peeling and specialization, vector lowering fixes, the NVPTX and X86 backends, a Clang Sema diagnostic, and libc POSIX docs.",
   },
   {
     title: "Local & On-device AI",
@@ -88,7 +88,7 @@ export const experience: readonly ExperienceItem[] = [
     href: "/opensource",
     linkLabel: "PR log",
     description:
-      "Member of the llvm GitHub org. MLIR SCF loop peeling and specialization, vector lowering fixes, NVPTX and X86 backend work, a Clang Sema diagnostic, and libc POSIX docs.",
+      "Member of the llvm GitHub org. AMDGPU GlobalISel register banking and FP combines, MLIR SCF loop peeling and specialization, vector lowering fixes, NVPTX and X86 backend work, a Clang Sema diagnostic, and libc POSIX docs.",
   },
   {
     role: "Founder",
@@ -112,7 +112,7 @@ export type StackItem = string | { name: string; fav?: boolean; note?: string };
 
 export const stack: Record<string, readonly StackItem[]> = {
   Languages: ["Go", "Python", { name: "C++", fav: true }, "TypeScript / Next.js"],
-  "Systems & Compilers": ["LLVM", "MLIR", "IREE", "Compilers", "Local inference", "CUDA"],
+  "Systems & Compilers": ["LLVM", "AMDGPU", "MLIR", "IREE", "Compilers", "Local inference", "CUDA"],
   "ML / AI": ["SFT / QLoRA", "ASR Pipelines", "Embeddings", "RAG", "PyTorch"],
   "Infra & Data": ["AWS", "GCP", "PostgreSQL", "Qdrant", "Docker", "Fedora"],
 };

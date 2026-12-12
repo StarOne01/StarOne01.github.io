@@ -27,14 +27,19 @@ const DISPLAY = "Space Grotesk";
 const MONO = "JetBrains Mono";
 
 const source = fs.readFileSync(DATA, "utf8");
+// Count authored contributions only; review requests live below this slice.
+const authored = source.slice(
+  source.indexOf("export const contributions"),
+  source.indexOf("export type ReviewRequest")
+);
 const countStatus = (status) =>
-  (source.match(new RegExp(`status: "${status}"`, "g")) || []).length;
+  (authored.match(new RegExp(`status: "${status}"`, "g")) || []).length;
 
 const merged = countStatus("merged");
 const open = countStatus("open");
 const total = merged + open + countStatus("closed");
 
-const dates = [...source.matchAll(/date: "(\d{4}-\d{2}-\d{2})"/g)]
+const dates = [...authored.matchAll(/date: "(\d{4}-\d{2}-\d{2})"/g)]
   .map((match) => match[1])
   .sort();
 const monthYear = new Intl.DateTimeFormat("en-GB", {
@@ -236,7 +241,7 @@ const card = h(
           color: "rgba(237,235,226,0.74)",
         },
       },
-      "Pull requests merged into llvm/llvm-project — MLIR, NVPTX, X86, Clang, and libc."
+      "Pull requests into llvm/llvm-project — AMDGPU, MLIR, NVPTX, X86, Clang, and libc."
     ),
     h(
       "div",
