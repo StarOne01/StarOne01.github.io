@@ -83,11 +83,11 @@ export const experience: readonly ExperienceItem[] = [
   {
     role: "Founder",
     company: "Software Development Agency",
-    period: "Present",
-    status: "active" as const,
+    period: "Past",
+    status: "past" as const,
     href: "https://softwares.primesoma.com",
     description:
-      "Coimbatore-based agency funding other ventures. High-end web projects, custom AI agent systems (WhatsApp bots), and enterprise software for real estate, studios, and manufacturing.",
+      "Coimbatore-based agency that funded other ventures. High-end web projects, custom AI agent systems (WhatsApp bots), and enterprise software for real estate, studios, and manufacturing.",
   },
   {
     role: "Founder",

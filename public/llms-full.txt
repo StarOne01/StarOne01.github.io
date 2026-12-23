@@ -40,9 +40,9 @@ Prashanth T. (@StarOne01) is a self-taught AI Compiler Engineer based in Coimbat
 - [Experience](https://starone01.me/#experience): Full timeline of all current and past roles
 - [LLVM](https://starone01.me/opensource): Open Source Contributor, member of the llvm GitHub org
 - [MoviesLikeThis](https://starone01.me/#experience): The films that stay with you, in production
-- [Software Development Agency](https://starone01.me/#experience): Coimbatore-based agency funding other ventures
 
 ## Past
+- [Software Development Agency](https://starone01.me/#experience): Coimbatore-based agency that funded other ventures
 - [primesoma](https://starone01.me/#experience): Vertically integrated wellness ecosystem (food, groceries, farms, fitness, health)
 - [Medclara](https://starone01.me/#experience): Founding engineer of a voice-first, multilingual clinical documentation platform
 
