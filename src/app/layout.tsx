@@ -18,7 +18,7 @@ const SITE_URL = "https://starone01.me";
 const FULL_NAME = "Prashanth T.";
 const MERGED_PRS = contributions.filter((c) => c.status === "merged").length;
 const SEO_TITLE = `Prashanth T (@${site.handle}) · AI Compiler Engineer | LLVM & MLIR`;
-const SEO_DESCRIPTION = `Prashanth T (@${site.handle}) is an AI compiler engineer and LLVM GitHub org member (${MERGED_PRS} merged PRs) working on MLIR, AMDGPU GlobalISel, and NVPTX.`;
+const SEO_DESCRIPTION = `Prashanth T (@${site.handle}) is an AI compiler engineer and LLVM GitHub org member working on MLIR, AMDGPU GlobalISel, and NVPTX.`;
 
 const STACK_FLAT = Object.values(stack)
   .flat()
@@ -148,7 +148,7 @@ const jsonLd = {
       familyName: "T.",
       additionalName: site.handle,
       jobTitle: site.role,
-      description: `AI Compiler Engineer and LLVM GitHub org member (${MERGED_PRS} merged PRs) based in Coimbatore, Tamil Nadu. Works on MLIR, AMDGPU GlobalISel, and NVPTX, with a background in production clinical AI (IndicConformer) and local LLM inference.`,
+      description: `AI Compiler Engineer and LLVM GitHub org member based in Coimbatore, Tamil Nadu. Works on MLIR, AMDGPU GlobalISel, and NVPTX, with a background in production clinical AI (IndicConformer) and local LLM inference.`,
       url: SITE_URL,
       email: `mailto:${site.email}`,
       image: `${SITE_URL}/opengraph-image`,
