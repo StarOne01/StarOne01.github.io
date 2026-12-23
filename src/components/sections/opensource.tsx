@@ -8,7 +8,6 @@ import {
 } from "@/data/contribs";
 import SectionHeader from "@/components/ui/section-header";
 import UpstreamThreads from "@/components/ui/upstream-threads";
-import { amdgpuFeature } from "@/data/featured";
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", {
   day: "2-digit",
@@ -56,7 +55,6 @@ const statusStyles: Record<
 
 const merged = contributions.filter((pr) => pr.status === "merged");
 const open = contributions.filter((pr) => pr.status === "open");
-const featured = contributions.find((pr) => pr.number === amdgpuFeature.number);
 // Home log: prefer the SCF change that added unsigned loop support, falling
 // back to the newest SCF merge if the data shifts.
 const homeScf =
@@ -71,7 +69,6 @@ const recent = (open.length > 0
 )
   .filter(
     (pr) =>
-      pr.number !== amdgpuFeature.number &&
       pr.group !== "vector" &&
       pr.number !== homeScf?.number
   )
@@ -117,46 +114,6 @@ export default function OpenSource() {
             </span>
           </Link>
         </div>
-
-        {featured && (
-          <a
-            href={featured.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group mt-8 grid gap-5 border border-accent/30 bg-accent/[0.05] p-5 transition-colors hover:border-accent sm:p-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-10"
-          >
-            <span className="min-w-0">
-              <span className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[9px] uppercase tracking-[0.2em]">
-                <Tag label={groupTag.get(featured.group)} />
-                <span className="text-faint">#{featured.number}</span>
-                <span
-                  className={`inline-flex items-center gap-1.5 ${statusStyles[featured.status].text}`}
-                >
-                  <span
-                    aria-hidden
-                    className={`h-1 w-1 rounded-full ${statusStyles[featured.status].dot}`}
-                  />
-                  {statusStyles[featured.status].label}
-                </span>
-              </span>
-              <span className="mt-3 block font-display text-xl font-medium tracking-tight text-ink transition-colors first-letter:uppercase group-hover:text-accent md:text-2xl">
-                {featured.title}
-              </span>
-              <span className="mt-2 block max-w-2xl text-sm leading-relaxed text-dim">
-                {amdgpuFeature.blurb}
-              </span>
-            </span>
-            <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
-              Read the review
-              <span
-                aria-hidden
-                className="transition-transform group-hover:translate-x-0.5"
-              >
-                →
-              </span>
-            </span>
-          </a>
-        )}
 
         <ol className="mt-8 border-b border-edge">
           {recent.map((pr) => {
