@@ -54,7 +54,7 @@ export default async function Image() {
         >
           <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <span style={{ display: 'flex', width: 10, height: 10, background: '#8CFFC1' }} />
-            sys.portfolio / 2026
+            starone01.me / 2026
           </span>
           <span style={{ display: 'flex' }}>11.01°N · 76.95°E</span>
         </div>

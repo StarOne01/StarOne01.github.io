@@ -26,7 +26,7 @@ export default function Hero() {
       <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-5 pb-24 pt-28 sm:px-8">
         <div className="flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.18em] text-ink/70 sm:text-[11px] sm:tracking-[0.22em]">
           <span aria-hidden className="hidden h-1.5 w-1.5 animate-pulse bg-accent sm:inline-block" />
-          <span>sys.portfolio / 2026</span>
+          <span>starone01.me / 2026</span>
         </div>
 
         <h1 className="mt-6 font-display text-[clamp(2.25rem,9.35vw,2.6rem)] font-medium leading-[1.06] tracking-[-0.02em] sm:text-[clamp(2.6rem,6.2vw,5.6rem)]">
