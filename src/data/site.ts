@@ -1,3 +1,5 @@
+export const currentYear = new Date().getFullYear();
+
 export const site = {
   name: "Prashanth T.",
   handle: "StarOne01",

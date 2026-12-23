@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { currentYear } from '@/data/site';
 
 export const dynamic = 'force-static';
 export const alt = `${"Prashanth T."} (StarOne01), AI Compiler Engineer`;
@@ -54,7 +55,7 @@ export default async function Image() {
         >
           <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <span style={{ display: 'flex', width: 10, height: 10, background: '#8CFFC1' }} />
-            starone01.me / 2026
+            starone01.me / {currentYear}
           </span>
           <span style={{ display: 'flex' }}>11.01°N · 76.95°E</span>
         </div>

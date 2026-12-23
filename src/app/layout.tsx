@@ -6,7 +6,7 @@ import Nav from "@/components/ui/navbar";
 import ScrollProgress from "@/components/ui/scroll-progress";
 import Terminal from "@/components/ui/terminal";
 import SideNotes from "@/components/ui/side-notes";
-import { site, stack, experience, expertise, featuredWork } from "@/data/site";
+import { currentYear, site, stack, experience, expertise, featuredWork } from "@/data/site";
 import { contributions } from "@/data/contribs";
 import { llvmDiscourseProfile } from "@/data/upstream";
 
@@ -265,7 +265,7 @@ const jsonLd = {
       author: { "@id": `${SITE_URL}#person` },
       publisher: { "@id": `${SITE_URL}#person` },
       copyrightHolder: { "@id": `${SITE_URL}#person` },
-      copyrightYear: 2026,
+      copyrightYear: currentYear,
     },
     {
       "@type": "ProfilePage",

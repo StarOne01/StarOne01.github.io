@@ -1,3 +1,5 @@
+import { currentYear } from "@/data/site";
+
 export default function SideNotes() {
   return (
     <>
@@ -5,7 +7,7 @@ export default function SideNotes() {
         aria-hidden
         className="pointer-events-none fixed left-4 top-1/2 z-40 hidden -translate-y-1/2 rotate-180 font-mono text-[10px] uppercase tracking-[0.3em] text-faint/60 [writing-mode:vertical-rl] md:block"
       >
-        StarOne01 · Folio 2026
+        StarOne01 · Folio {currentYear}
       </span>
       <span
         aria-hidden
