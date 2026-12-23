@@ -29,7 +29,7 @@ Prashanth T. (@StarOne01) is a self-taught AI Compiler Engineer and final-year E
 - [LinkedIn](https://www.linkedin.com/in/StarOne01/): Professional history and endorsements
 
 ## Stack
-- [Stack & tools](https://starone01.me/#stack): Go, Python, C++ (favorite), TypeScript/Next.js, LLVM, MLIR, Compilers, local inference, CUDA, SFT/QLoRA, ASR pipelines, embeddings, RAG, PyTorch, Ollama, llama.cpp, Unsloth, OpenCode, AWS, Qdrant, Docker, Podman
+- [Stack & tools](https://starone01.me/#stack): Go, Python, C++ (favorite), TypeScript/Next.js, LLVM, MLIR, Compilers, local inference, CUDA, SFT/QLoRA, ASR pipelines, embeddings, RAG, Ollama, llama.cpp, Unsloth, AWS, Qdrant, Docker, Podman
 
 ## Connect
 - [Email](mailto:ping@starone01.me): ping@starone01.me, best for serious inquiries

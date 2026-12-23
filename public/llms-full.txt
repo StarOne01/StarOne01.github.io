@@ -46,7 +46,7 @@ Prashanth T. (@StarOne01) is a self-taught AI Compiler Engineer based in Coimbat
 - [Medclara](https://starone01.me/#experience): Founding engineer of a voice-first, multilingual clinical documentation platform
 
 ## Stack
-- [Stack & tools](https://starone01.me/#stack): Languages: Go, Python, C++ (favorite), TypeScript/Next.js. Systems: LLVM, MLIR, Compilers, local inference, CUDA. ML/AI: SFT/QLoRA, ASR pipelines, embeddings, RAG, PyTorch, Ollama, llama.cpp, Unsloth, OpenCode. Infra: AWS, GCP, PostgreSQL, Qdrant, Docker, Podman, Fedora
+- [Stack & tools](https://starone01.me/#stack): Languages: Go, Python, C++ (favorite), TypeScript/Next.js. Systems: LLVM, MLIR, Compilers, local inference, CUDA. ML/AI: SFT/QLoRA, ASR pipelines, embeddings, RAG, Ollama, llama.cpp, Unsloth. Infra: AWS, GCP, PostgreSQL, Qdrant, Docker, Podman, Fedora
 
 ## Connect
 - [Email](mailto:ping@starone01.me): ping@starone01.me, best for serious inquiries
