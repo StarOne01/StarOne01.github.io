@@ -16,8 +16,7 @@ Prashanth T. (@StarOne01) is a self-taught AI Compiler Engineer based in Coimbat
 
 ## Areas of expertise
 - [Compilers & LLVM](https://starone01.me/#about): Member of the llvm GitHub org. AMDGPU GlobalISel register banking and floating-point combines, MLIR SCF loop peeling and specialization, vector lowering fixes, NVPTX and X86 backends, a Clang Sema diagnostic, and libc POSIX docs
-- [Local & On-device AI](https://starone01.me/#about): Ollama, llama.cpp (including PrismML's fork serving Ternary-Bonsai-2.5-27B-PTQ1_0.gguf), and Unsloth; OpenCode connected natively to localhost llama-server and inside rootless, read-only Podman sandboxes
-- [ML Systems & Inference](https://starone01.me/#about): Local LLM inference and open-model deployment, fine-tuning (SFT, QLoRA) with failure-mode debugging, CUDA fundamentals in progress
+- [ML Systems & Local AI](https://starone01.me/#about): Local AI setup with Ollama, llama.cpp (including PrismML's fork), and Unsloth, plus OpenCode inside rootless, read-only Podman sandboxes; production inference and deployment of open models, fine-tuning (SFT, QLoRA) with failure-mode debugging, CUDA fundamentals
 - [Embeddings & Retrieval](https://starone01.me/#about): Custom embedding and content-fingerprinting for recommendation, RAG pipelines over Qdrant
 
 ## Selected work

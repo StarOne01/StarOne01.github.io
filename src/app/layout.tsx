@@ -318,7 +318,7 @@ const jsonLd = {
           name: `What does ${site.name} work on?`,
           acceptedAnswer: {
             "@type": "Answer",
-            text: `He works on MLIR, AMDGPU GlobalISel register banking and floating-point combines, NVPTX backend changes, and LLVM X86/Clang/libc fixes, with ${MERGED_PRS} merged PRs in llvm/llvm-project. He also works on production Automatic Speech Recognition (ASR), Conformer, RNN-T, CTC, and Whisper fine-tuning with QLoRA, plus local LLM inference with Ollama, llama.cpp, and Unsloth, serving models through localhost llama-server and rootless, read-only Podman sandboxes. He founded Medclara (clinical documentation, past), the Software Development Agency, and primesoma (wellness ecosystem, past).`,
+            text: `He works on MLIR, AMDGPU GlobalISel register banking and floating-point combines, NVPTX backend changes, and LLVM X86/Clang/libc fixes, with ${MERGED_PRS} merged PRs in llvm/llvm-project. He also works on production Automatic Speech Recognition (ASR), Conformer, RNN-T, CTC, and Whisper fine-tuning with QLoRA, plus local LLM inference with Ollama, llama.cpp, and Unsloth, and OpenCode inside rootless, read-only Podman sandboxes. He founded Medclara (clinical documentation, past), the Software Development Agency, and primesoma (wellness ecosystem, past).`,
           },
         },
         {

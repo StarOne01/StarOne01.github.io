@@ -34,14 +34,9 @@ export const expertise = [
       "Member of the llvm GitHub org. AMDGPU GlobalISel register banking and floating-point combines, MLIR SCF loop peeling and specialization, vector lowering fixes, the NVPTX and X86 backends, a Clang Sema diagnostic, and libc POSIX docs.",
   },
   {
-    title: "Local & On-device AI",
+    title: "ML Systems & Local AI",
     description:
-      "Local AI setup: Ollama, llama.cpp (including PrismML's fork serving Ternary-Bonsai-2.5-27B-PTQ1_0.gguf), and Unsloth; OpenCode connected natively to localhost llama-server and inside rootless, read-only Podman sandboxes.",
-  },
-  {
-    title: "ML Systems & Inference",
-    description:
-      "Local LLM inference and deployment of open models in production. Fine-tuning (SFT, QLoRA) with hands-on failure-mode debugging, and CUDA fundamentals.",
+      "Local AI setup: Ollama, llama.cpp (including PrismML's fork), and Unsloth, with OpenCode inside rootless, read-only Podman sandboxes. Production inference and deployment of open models, fine-tuning (SFT, QLoRA) with hands-on failure-mode debugging, and CUDA fundamentals.",
   },
   {
     title: "Embeddings & Retrieval",
