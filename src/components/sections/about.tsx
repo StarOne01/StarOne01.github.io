@@ -10,12 +10,12 @@ export default function About() {
         title={<>Engineer where hardware meets software.</>}
       />
 
-      <div className="grid gap-10 md:gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start lg:gap-16">
-        <p className="text-pretty border-l border-accent/40 pl-5 font-display text-[1.4rem] leading-tight tracking-tight text-ink sm:pl-6 sm:text-3xl">
+      <div className="grid gap-10 md:gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
+        <p className="text-pretty border-l border-accent/40 pl-5 font-display text-[1.4rem] leading-tight tracking-tight text-ink sm:pl-6 sm:text-3xl lg:text-[1.9rem] lg:leading-[1.14]">
           Final-year EEE student, self-taught from a phone via Termux, now building
           compilers, inference, and production AI.
         </p>
-        <p className="max-w-2xl text-pretty text-base leading-relaxed text-dim md:text-lg lg:max-w-none">
+        <p className="max-w-2xl text-pretty text-base leading-relaxed text-dim md:text-lg lg:max-w-none lg:border-l lg:border-edge lg:pl-10 lg:text-[1.0625rem]">
           {site.bio[1]}
         </p>
       </div>
