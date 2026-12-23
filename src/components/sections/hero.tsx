@@ -38,7 +38,7 @@ export default function Hero() {
           <span aria-hidden className="animate-blink text-accent">_</span>
         </h1>
 
-        <p className="mt-6 max-w-xl text-pretty text-[17px] leading-relaxed text-ink/80 sm:text-lg">
+        <p className="mt-6 max-w-xl text-pretty text-[17px] leading-relaxed text-ink/80 sm:max-w-2xl md:text-lg">
           {site.tagline}
         </p>
 
