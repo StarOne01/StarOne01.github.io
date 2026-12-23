@@ -17,7 +17,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 const SITE_URL = "https://starone01.me";
 const FULL_NAME = "Prashanth T.";
 const MERGED_PRS = contributions.filter((c) => c.status === "merged").length;
-const SEO_TITLE = `${FULL_NAME} (@${site.handle}) · AI Compiler Engineer | LLVM & MLIR`;
+const SEO_TITLE = `Prashanth T (@${site.handle}) · AI Compiler Engineer | LLVM & MLIR`;
 const SEO_DESCRIPTION = `Prashanth T (@${site.handle}) is an AI compiler engineer and LLVM GitHub org member (${MERGED_PRS} merged PRs) working on MLIR, AMDGPU GlobalISel, and NVPTX.`;
 
 const STACK_FLAT = Object.values(stack)
