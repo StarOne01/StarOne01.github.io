@@ -5,11 +5,11 @@ export const site = {
   location: "Coimbatore, Tamil Nadu",
   bio: [
     "I'm Prashanth (StarOne01), a final-year EEE student working the gap between hardware and software: compilers, inference, and the systems that make AI run on real silicon. Self-taught, starting on a phone through Termux before I ever owned a laptop.",
-    "Since then: a production multilingual clinical AI system, LLVM contributions, a film engine on custom embeddings, and multilingual LLM research. Now going deep on compiler internals and MLIR, the layer where models actually meet hardware.",
+    "Since then: a production multilingual clinical AI system, LLVM GitHub org membership with merged AMDGPU GlobalISel, NVPTX, and MLIR work, a film engine on custom embeddings, and multilingual LLM research. Now working where MLIR, vector lowering, and GPU backends meet real hardware.",
   ],
-  tagline: "Systems engineer building at the intersection of hardware and AI.",
+  tagline: "AI compiler engineer building at the intersection of hardware and AI.",
   typingLines: [
-    "Systems engineer building at the intersection of hardware and AI.",
+    "AI compiler engineer building at the intersection of hardware and AI.",
     "Compilers, embeddings, and the systems underneath them.",
     "EE fundamentals. Production AI systems. LLVM.",
   ],
