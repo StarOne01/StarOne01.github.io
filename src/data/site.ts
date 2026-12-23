@@ -36,7 +36,7 @@ export const expertise = [
   {
     title: "Local & On-device AI",
     description:
-      "Private inference without the cloud: local pipelines over open models with Ollama, quantization for constrained hardware, and on-device deployment.",
+      "Local AI setup: Ollama, llama.cpp (including PrismML's fork serving Ternary-Bonsai-2.5-27B-PTQ1_0.gguf), and Unsloth; OpenCode connected natively to localhost llama-server and inside rootless, read-only Podman sandboxes.",
   },
   {
     title: "ML Systems & Inference",
@@ -112,8 +112,8 @@ export type StackItem = string | { name: string; fav?: boolean; note?: string };
 export const stack: Record<string, readonly StackItem[]> = {
   Languages: ["Go", "Python", { name: "C++", fav: true }, "TypeScript / Next.js"],
   "Systems & Compilers": ["LLVM", "MLIR", "Compilers", "Local inference", "CUDA"],
-  "ML / AI": ["SFT / QLoRA", "ASR Pipelines", "Embeddings", "RAG", "PyTorch"],
-  "Infra & Data": ["AWS", "GCP", "PostgreSQL", "Qdrant", "Docker", "Fedora"],
+  "ML / AI": ["SFT / QLoRA", "ASR Pipelines", "Embeddings", "RAG", "PyTorch", "Ollama", "llama.cpp", "Unsloth", "OpenCode"],
+  "Infra & Data": ["AWS", "GCP", "PostgreSQL", "Qdrant", "Docker", "Podman", "Fedora"],
 };
 
 export type WorkItem = {

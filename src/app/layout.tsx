@@ -65,6 +65,10 @@ export const metadata: Metadata = {
     "RAG",
     "Qdrant",
     "Ollama",
+    "llama.cpp",
+    "Unsloth",
+    "Podman",
+    "OpenCode",
     "CUDA",
     "Go",
     "C++",
@@ -177,6 +181,10 @@ const jsonLd = {
         "Speaker diarization",
         "Local LLM inference",
         "Ollama",
+        "llama.cpp",
+        "Unsloth",
+        "Podman",
+        "OpenCode",
         "LLVM",
         "AMDGPU",
         "AMDGPU GlobalISel",
@@ -310,7 +318,7 @@ const jsonLd = {
           name: `What does ${site.name} work on?`,
           acceptedAnswer: {
             "@type": "Answer",
-            text: `He works on MLIR, AMDGPU GlobalISel register banking and floating-point combines, NVPTX backend changes, and LLVM X86/Clang/libc fixes, with ${MERGED_PRS} merged PRs in llvm/llvm-project. He also works on production Automatic Speech Recognition (ASR), Conformer, RNN-T, CTC, and Whisper fine-tuning with QLoRA, plus on-premise LLM inference with Ollama. He founded Medclara (clinical documentation, past), the Software Development Agency, and primesoma (wellness ecosystem, past).`,
+            text: `He works on MLIR, AMDGPU GlobalISel register banking and floating-point combines, NVPTX backend changes, and LLVM X86/Clang/libc fixes, with ${MERGED_PRS} merged PRs in llvm/llvm-project. He also works on production Automatic Speech Recognition (ASR), Conformer, RNN-T, CTC, and Whisper fine-tuning with QLoRA, plus local LLM inference with Ollama, llama.cpp, and Unsloth, serving models through localhost llama-server and rootless, read-only Podman sandboxes. He founded Medclara (clinical documentation, past), the Software Development Agency, and primesoma (wellness ecosystem, past).`,
           },
         },
         {
@@ -318,7 +326,7 @@ const jsonLd = {
           name: `What technologies does ${site.name} use?`,
           acceptedAnswer: {
             "@type": "Answer",
-            text: `Go, Python, TypeScript, JavaScript, C++ (favorite), Dart. Compilers: LLVM, MLIR, AMDGPU GlobalISel, NVPTX, compiler internals. ASR tooling: Whisper, IndicConformer, PEFT / QLoRA, Ollama. Cloud: AWS, GCP, Docker, Redis, PostgreSQL. Frontend: Next.js, React, Tailwind, Framer Motion.`,
+            text: `Go, Python, TypeScript, JavaScript, C++ (favorite), Dart. Compilers: LLVM, MLIR, AMDGPU GlobalISel, NVPTX, compiler internals. ASR tooling: Whisper, IndicConformer, PEFT / QLoRA. Local AI: Ollama, llama.cpp, Unsloth, OpenCode, Podman. Cloud: AWS, GCP, Docker, Redis, PostgreSQL. Frontend: Next.js, React, Tailwind, Framer Motion.`,
           },
         },
         {

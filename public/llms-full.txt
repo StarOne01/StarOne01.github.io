@@ -16,7 +16,7 @@ Prashanth T. (@StarOne01) is a self-taught AI Compiler Engineer based in Coimbat
 
 ## Areas of expertise
 - [Compilers & LLVM](https://starone01.me/#about): Member of the llvm GitHub org. AMDGPU GlobalISel register banking and floating-point combines, MLIR SCF loop peeling and specialization, vector lowering fixes, NVPTX and X86 backends, a Clang Sema diagnostic, and libc POSIX docs
-- [Local & On-device AI](https://starone01.me/#about): Private inference without the cloud, local pipelines over open models with Ollama, quantization for constrained hardware
+- [Local & On-device AI](https://starone01.me/#about): Ollama, llama.cpp (including PrismML's fork serving Ternary-Bonsai-2.5-27B-PTQ1_0.gguf), and Unsloth; OpenCode connected natively to localhost llama-server and inside rootless, read-only Podman sandboxes
 - [ML Systems & Inference](https://starone01.me/#about): Local LLM inference and open-model deployment, fine-tuning (SFT, QLoRA) with failure-mode debugging, CUDA fundamentals in progress
 - [Embeddings & Retrieval](https://starone01.me/#about): Custom embedding and content-fingerprinting for recommendation, RAG pipelines over Qdrant
 
@@ -47,7 +47,7 @@ Prashanth T. (@StarOne01) is a self-taught AI Compiler Engineer based in Coimbat
 - [Medclara](https://starone01.me/#experience): Founding engineer of a voice-first, multilingual clinical documentation platform
 
 ## Stack
-- [Stack & tools](https://starone01.me/#stack): Languages: Go, Python, C++ (favorite), TypeScript/Next.js. Systems: LLVM, MLIR, Compilers, local inference, CUDA. ML/AI: SFT/QLoRA, ASR pipelines, embeddings, RAG. Infra: AWS, Qdrant
+- [Stack & tools](https://starone01.me/#stack): Languages: Go, Python, C++ (favorite), TypeScript/Next.js. Systems: LLVM, MLIR, Compilers, local inference, CUDA. ML/AI: SFT/QLoRA, ASR pipelines, embeddings, RAG, PyTorch, Ollama, llama.cpp, Unsloth, OpenCode. Infra: AWS, GCP, PostgreSQL, Qdrant, Docker, Podman, Fedora
 
 ## Connect
 - [Email](mailto:ping@starone01.me): ping@starone01.me, best for serious inquiries
