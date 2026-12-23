@@ -4,9 +4,9 @@ export const dynamic = 'force-static';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Prashanth T. (@StarOne01), ML Systems Engineer",
+    name: "Prashanth T. (@StarOne01), AI Compiler Engineer",
     short_name: "StarOne01",
-    description: "ML Systems Engineer based in Coimbatore. Production ASR, compiler infrastructure, and distributed systems.",
+    description: "AI Compiler Engineer and LLVM GitHub org member in Coimbatore. AMDGPU GlobalISel, MLIR, and NVPTX.",
     start_url: "/",
     display: "standalone",
     background_color: "#080A08",

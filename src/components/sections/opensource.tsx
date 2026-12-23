@@ -7,6 +7,7 @@ import {
   type ContributionStatus,
 } from "@/data/contribs";
 import SectionHeader from "@/components/ui/section-header";
+import UpstreamThreads from "@/components/ui/upstream-threads";
 import { amdgpuFeature } from "@/data/featured";
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", {
@@ -86,7 +87,7 @@ export default function OpenSource() {
           index="02"
           eyebrow="Open source"
           title={<>Upstream log.</>}
-          description="A short record of pull requests into llvm/llvm-project: AMDGPU GlobalISel, MLIR/SCF, NVPTX, plus what I've been reviewing. The full trail lives on the open-source page."
+          description="Pull requests into llvm/llvm-project across AMDGPU GlobalISel, MLIR/SCF, and NVPTX, plus upstream RFCs and what I've been reviewing. The full trail lives on the open-source page."
         />
 
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-y border-edge py-3 font-mono text-[10px] uppercase tracking-[0.18em]">
@@ -195,6 +196,13 @@ export default function OpenSource() {
             );
           })}
         </ol>
+
+        <div className="mt-8">
+          <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-faint">
+            Also upstream
+          </p>
+          <UpstreamThreads />
+        </div>
       </div>
     </section>
   );

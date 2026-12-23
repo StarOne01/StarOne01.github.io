@@ -7,6 +7,8 @@ import ScrollProgress from "@/components/ui/scroll-progress";
 import Terminal from "@/components/ui/terminal";
 import SideNotes from "@/components/ui/side-notes";
 import { site, stack, experience, expertise, featuredWork } from "@/data/site";
+import { contributions } from "@/data/contribs";
+import { llvmDiscourseProfile } from "@/data/upstream";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
@@ -14,6 +16,9 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 const SITE_URL = "https://starone01.me";
 const FULL_NAME = "Prashanth T.";
+const MERGED_PRS = contributions.filter((c) => c.status === "merged").length;
+const SEO_TITLE = `${FULL_NAME} (@${site.handle}) · AI Compiler Engineer | LLVM & MLIR`;
+const SEO_DESCRIPTION = `Prashanth T (@${site.handle}) is an AI compiler engineer and LLVM GitHub org member (${MERGED_PRS} merged PRs) working on MLIR, AMDGPU GlobalISel, and NVPTX.`;
 
 const STACK_FLAT = Object.values(stack)
   .flat()
@@ -32,20 +37,22 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${FULL_NAME} (@${site.handle}), ${site.role}`,
-    template: `%s, ${FULL_NAME}`,
+    default: SEO_TITLE,
+    template: `%s | ${FULL_NAME}`,
   },
   applicationName: `${site.handle} portfolio`,
-  description:
-    "Prashanth T. (@StarOne01), Systems Engineer from Coimbatore working the hardware-software gap: LLVM/MLIR compiler internals, production multilingual clinical AI (IndicConformer), embeddings, and local LLM inference in Go, Python, and C++.",
+  description: SEO_DESCRIPTION,
   keywords: [
     "Prashanth",
     "StarOne01",
+    "AI Compiler Engineer",
     "Systems Engineer",
     "ML Systems Engineer",
     "LLVM",
+    "LLVM GitHub org member",
     "AMDGPU",
     "GlobalISel",
+    "NVPTX",
     "MLIR",
     "Compiler",
     "ASR",
@@ -86,9 +93,8 @@ export const metadata: Metadata = {
     siteName: `${FULL_NAME}, Portfolio`,
     locale: "en_US",
     url: SITE_URL,
-    title: `${FULL_NAME} (@${site.handle}), ${site.role}`,
-    description:
-      "Production ASR, compiler infrastructure, and the AI systems underneath. Coimbatore-based ML systems engineer.",
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
     firstName: site.name,
     lastName: "T.",
     username: site.handle,
@@ -97,8 +103,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${FULL_NAME} (@${site.handle}), ${site.role}`,
-    description: "Production ASR, compiler infrastructure, and the AI systems underneath.",
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
     creator: `@${site.handle}`,
   },
   robots: {
@@ -142,8 +148,7 @@ const jsonLd = {
       familyName: "T.",
       additionalName: site.handle,
       jobTitle: site.role,
-      description:
-        "ML Systems Engineer based in Coimbatore, Tamil Nadu. Production ASR (Conformer, RNN-T, Whisper fine-tuning with QLoRA), active LLVM contributor, and founder of multiple ventures spanning voice-first clinical AI and an integrated wellness ecosystem.",
+      description: `AI Compiler Engineer and LLVM GitHub org member (${MERGED_PRS} merged PRs) based in Coimbatore, Tamil Nadu. Works on MLIR, AMDGPU GlobalISel, and NVPTX, with a background in production clinical AI (IndicConformer) and local LLM inference.`,
       url: SITE_URL,
       email: `mailto:${site.email}`,
       image: `${SITE_URL}/opengraph-image`,
@@ -174,7 +179,10 @@ const jsonLd = {
         "Ollama",
         "LLVM",
         "AMDGPU",
+        "AMDGPU GlobalISel",
         "GlobalISel",
+        "NVPTX",
+        "MLIR",
         "Compiler design",
         "AST transformations",
         "Distributed systems",
@@ -233,15 +241,18 @@ const jsonLd = {
           name: e.company,
           description: e.description,
         })),
-      sameAs: [site.socials.linkedin.href, site.socials.github.href],
+      sameAs: [
+        site.socials.linkedin.href,
+        site.socials.github.href,
+        llvmDiscourseProfile,
+      ],
     },
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}#website`,
       url: SITE_URL,
       name: `${FULL_NAME}, Portfolio`,
-      description:
-        "Personal portfolio of Prashanth T. (StarOne01), ML Systems Engineer based in Coimbatore, India.",
+      description: `Personal portfolio of Prashanth T. (${site.handle}), AI Compiler Engineer and LLVM GitHub org member based in Coimbatore, India.`,
       inLanguage: "en-US",
       author: { "@id": `${SITE_URL}#person` },
       publisher: { "@id": `${SITE_URL}#person` },
@@ -252,9 +263,9 @@ const jsonLd = {
       "@type": "ProfilePage",
       "@id": `${SITE_URL}#profile`,
       url: SITE_URL,
-      name: `${FULL_NAME} (@${site.handle}), ${site.role}`,
+      name: SEO_TITLE,
       description:
-        "ML Systems Engineer working on production ASR, compiler infrastructure, and the distributed systems that power real-world AI.",
+        "AI Compiler Engineer and LLVM GitHub org member working on MLIR, AMDGPU GlobalISel, NVPTX, and production AI systems.",
       mainEntity: { "@id": `${SITE_URL}#person` },
       about: { "@id": `${SITE_URL}#person` },
       isPartOf: { "@id": `${SITE_URL}#website` },
@@ -291,7 +302,7 @@ const jsonLd = {
           name: `Who is ${site.name}?`,
           acceptedAnswer: {
             "@type": "Answer",
-            text: `${site.name} (${site.handle}) is a ${site.role.toLowerCase()} based in ${site.location}. He is a final-year Electrical & Electronics Engineering student and self-taught programmer building production ML pipelines, compiler infrastructure, and distributed systems.`,
+            text: `${site.name} (${site.handle}) is an AI compiler engineer and LLVM GitHub org member with ${MERGED_PRS} merged pull requests, based in ${site.location}. He is a final-year Electrical & Electronics Engineering student and self-taught programmer working on MLIR, AMDGPU GlobalISel, NVPTX, production ML pipelines, and distributed systems.`,
           },
         },
         {
@@ -299,7 +310,7 @@ const jsonLd = {
           name: `What does ${site.name} work on?`,
           acceptedAnswer: {
             "@type": "Answer",
-            text: `He works on production Automatic Speech Recognition (ASR), Conformer, RNN-T, CTC, and Whisper fine-tuning with QLoRA, plus on-premise LLM inference with Ollama. He is an active LLVM contributor and founder of Medclara (clinical documentation, past), the Software Development Agency, and primesoma (wellness ecosystem, past).`,
+            text: `He works on MLIR, AMDGPU GlobalISel register banking and floating-point combines, NVPTX backend changes, and LLVM X86/Clang/libc fixes, with ${MERGED_PRS} merged PRs in llvm/llvm-project. He also works on production Automatic Speech Recognition (ASR), Conformer, RNN-T, CTC, and Whisper fine-tuning with QLoRA, plus on-premise LLM inference with Ollama. He founded Medclara (clinical documentation, past), the Software Development Agency, and primesoma (wellness ecosystem, past).`,
           },
         },
         {
@@ -307,7 +318,7 @@ const jsonLd = {
           name: `What technologies does ${site.name} use?`,
           acceptedAnswer: {
             "@type": "Answer",
-            text: `Go, Python, TypeScript, JavaScript, C++ (favorite), Dart. ASR tooling: Whisper, IndicConformer, PEFT / QLoRA, Ollama. Cloud: AWS, GCP, Docker, Redis, PostgreSQL. Low-level: LLVM, compiler internals, AST transformations. Frontend: Next.js, React, Tailwind, Framer Motion.`,
+            text: `Go, Python, TypeScript, JavaScript, C++ (favorite), Dart. Compilers: LLVM, MLIR, AMDGPU GlobalISel, NVPTX, compiler internals. ASR tooling: Whisper, IndicConformer, PEFT / QLoRA, Ollama. Cloud: AWS, GCP, Docker, Redis, PostgreSQL. Frontend: Next.js, React, Tailwind, Framer Motion.`,
           },
         },
         {
@@ -333,6 +344,7 @@ export default function RootLayout({
       <head>
         <link rel="me" href={site.socials.linkedin.href} />
         <link rel="me" href={site.socials.github.href} />
+        <link rel="me" href={llvmDiscourseProfile} />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary" />
         <meta name="google-site-verification" content="M6nxCCzJ_3vuz-HM6P0E9M_uDE5wv1IgOT72IqJ5mGY" />
         <meta name="author" content={FULL_NAME} />

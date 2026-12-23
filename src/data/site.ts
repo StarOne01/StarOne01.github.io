@@ -1,7 +1,7 @@
 export const site = {
   name: "Prashanth T.",
   handle: "StarOne01",
-  role: "Systems Engineer",
+  role: "AI Compiler Engineer",
   location: "Coimbatore, Tamil Nadu",
   bio: [
     "I'm Prashanth (StarOne01), a final-year EEE student working the gap between hardware and software: compilers, inference, and the systems that make AI run on real silicon. Self-taught, starting on a phone through Termux before I ever owned a laptop.",
@@ -62,6 +62,16 @@ export type ExperienceItem = {
 
 export const experience: readonly ExperienceItem[] = [
   {
+    role: "Open Source Contributor",
+    company: "LLVM",
+    period: "Ongoing",
+    status: "ongoing" as const,
+    href: "/opensource",
+    linkLabel: "PR log",
+    description:
+      "Member of the llvm GitHub org. AMDGPU GlobalISel register banking and FP combines, MLIR SCF loop peeling and specialization, vector lowering fixes, NVPTX and X86 backend work, a Clang Sema diagnostic, and libc POSIX docs.",
+  },
+  {
     role: "Creator",
     company: "MoviesLikeThis",
     period: "In production",
@@ -78,16 +88,6 @@ export const experience: readonly ExperienceItem[] = [
     href: "https://softwares.primesoma.com",
     description:
       "Coimbatore-based agency funding other ventures. High-end web projects, custom AI agent systems (WhatsApp bots), and enterprise software for real estate, studios, and manufacturing.",
-  },
-  {
-    role: "Open Source Contributor",
-    company: "LLVM",
-    period: "Ongoing",
-    status: "ongoing" as const,
-    href: "/opensource",
-    linkLabel: "PR log",
-    description:
-      "Member of the llvm GitHub org. AMDGPU GlobalISel register banking and FP combines, MLIR SCF loop peeling and specialization, vector lowering fixes, NVPTX and X86 backend work, a Clang Sema diagnostic, and libc POSIX docs.",
   },
   {
     role: "Founder",

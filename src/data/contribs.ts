@@ -2,7 +2,7 @@
 // Source: https://github.com/llvm/llvm-project/pulls?q=is%3Apr+author%3AStarOne01
 // Review requests: https://github.com/llvm/llvm-project/pulls?q=is%3Apr+reviewed-by%3AStarOne01
 // Membership: https://api.github.com/orgs/llvm/public_members/StarOne01
-// Synced: 2026-12-12
+// Synced: 2026-12-23
 
 export const contributionsSource = "https://github.com/llvm/llvm-project/pulls?q=is%3Apr+author%3AStarOne01";
 export const reviewRequestsSource = "https://github.com/llvm/llvm-project/pulls?q=is%3Apr+reviewed-by%3AStarOne01";
@@ -14,7 +14,7 @@ export const llvmOrg = {
 } as const;
 
 export type ContributionStatus = "merged" | "open" | "closed";
-export type ContributionGroupId = "amdgpu" | "nvptx" | "scf" | "vector" | "mlir" | "x86" | "clang" | "libc" | "other";
+export type ContributionGroupId = "amdgpu" | "nvptx" | "scf" | "mlir" | "vector" | "x86" | "clang" | "libc" | "other";
 
 export type Contribution = {
   number: number;
@@ -38,7 +38,7 @@ export const contributionGroups = [
 ] as const;
 
 export const contributions: readonly Contribution[] = [
-  { number: 249142, title: "skip max(min(x, K1), K0) -> fmed3 combine on NaN input", date: "2026-12-05", status: "open", group: "amdgpu", url: "https://github.com/llvm/llvm-project/pull/249142" },
+  { number: 249142, title: "skip max(min(x, K1), K0) -> fmed3 combine on NaN input", date: "2026-12-21", status: "closed", group: "amdgpu", url: "https://github.com/llvm/llvm-project/pull/249142" },
   { number: 242967, title: "promote lrint and llrint for bf16 and expand for f16", date: "2026-12-05", status: "merged", group: "nvptx", url: "https://github.com/llvm/llvm-project/pull/242967" },
   { number: 240078, title: "Add support for lround and llround intrinsics for f16 and bf16", date: "2026-12-05", status: "merged", group: "nvptx", url: "https://github.com/llvm/llvm-project/pull/240078" },
   { number: 247434, title: "enable TransferOpRewriter to handle masked operations", date: "2026-12-04", status: "merged", group: "mlir", url: "https://github.com/llvm/llvm-project/pull/247434" },
@@ -93,10 +93,11 @@ export type ReviewRequest = {
 };
 
 export const reviewRequests: readonly ReviewRequest[] = [
+  { number: 250052, title: "Promote i16 ISD::BITREVERSE to i32", author: "j2kun", date: "2026-12-16", status: "merged", url: "https://github.com/llvm/llvm-project/pull/250052" },
+  { number: 245159, title: "Add peelForLoopLastIteration utility", author: "davidlerner96", date: "2026-12-16", status: "open", url: "https://github.com/llvm/llvm-project/pull/245159" },
   { number: 251169, title: "Make the FAQ in GitHub greeter expandable", author: "banach-space", date: "2026-12-11", status: "merged", url: "https://github.com/llvm/llvm-project/pull/251169" },
   { number: 249275, title: "Fix unrolling of scalable vector.gather", author: "Vaisman", date: "2026-12-09", status: "merged", url: "https://github.com/llvm/llvm-project/pull/249275" },
   { number: 249200, title: "Keep the accumulator when unrolling vector.reduction", author: "Vaisman", date: "2026-12-08", status: "merged", url: "https://github.com/llvm/llvm-project/pull/249200" },
-  { number: 245159, title: "Add peelForLoopLastIteration utility", author: "davidlerner96", date: "2026-12-07", status: "open", url: "https://github.com/llvm/llvm-project/pull/245159" },
   { number: 247241, title: "Flatten Xfers masked by `vector.mask`", author: "FedericoBruzzone", date: "2026-12-04", status: "merged", url: "https://github.com/llvm/llvm-project/pull/247241" },
   { number: 230256, title: "Broadcast folding creates invalid scalar-result vector.contract", author: "atharvaajmera", date: "2026-12-02", status: "merged", url: "https://github.com/llvm/llvm-project/pull/230256" },
   { number: 242590, title: "Fix vector.multi_reduction canonicalization operand order", author: "atharvaajmera", date: "2026-11-30", status: "merged", url: "https://github.com/llvm/llvm-project/pull/242590" },

@@ -9,18 +9,18 @@ import {
   type ContributionStatus,
 } from "@/data/contribs";
 import Footer from "@/components/sections/footer";
-import { amdgpuFeature } from "@/data/featured";
+import UpstreamThreads from "@/components/ui/upstream-threads";
+
+const mergedCount = contributions.filter((c) => c.status === "merged").length;
 
 export const metadata: Metadata = {
   title: "Open source",
-  description:
-    "LLVM GitHub org member working on AMDGPU GlobalISel register banking and FP combines, MLIR loop peeling, and LLVM backend fixes.",
+  description: `LLVM GitHub org member (${mergedCount} merged PRs) working on AMDGPU GlobalISel, MLIR loop peeling, and NVPTX, plus MLIR Vector RFC #91869.`,
   alternates: { canonical: "/opensource" },
   openGraph: {
     type: "website",
     title: "Open source · Prashanth T.",
-    description:
-      "LLVM GitHub org member working on AMDGPU GlobalISel register banking and FP combines, MLIR loop peeling, and LLVM backend fixes.",
+    description: `LLVM GitHub org member (${mergedCount} merged PRs) working on AMDGPU GlobalISel, MLIR loop peeling, and NVPTX, plus MLIR Vector RFC #91869.`,
     url: "/opensource",
     siteName: "Prashanth T., Portfolio",
     locale: "en_US",
@@ -37,8 +37,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Open source · Prashanth T.",
-    description:
-      "LLVM GitHub org member working on AMDGPU GlobalISel register banking and FP combines, MLIR loop peeling, and LLVM backend fixes.",
+    description: `LLVM GitHub org member (${mergedCount} merged PRs) working on AMDGPU GlobalISel, MLIR loop peeling, and NVPTX, plus MLIR Vector RFC #91869.`,
     creator: "@StarOne01",
     images: [
       {
@@ -76,24 +75,9 @@ const statusStyles: Record<
   },
 };
 
-const merged = contributions.filter((c) => c.status === "merged").length;
+const merged = mergedCount;
 const open = contributions.filter((c) => c.status === "open").length;
 const closed = contributions.filter((c) => c.status === "closed").length;
-
-const amdgpuContributions = contributions.filter((c) => c.group === "amdgpu");
-const amdgpuFeatured = amdgpuContributions.find(
-  (c) => c.number === amdgpuFeature.number
-);
-const amdgpuItems = amdgpuFeatured
-  ? [
-      amdgpuFeatured,
-      ...amdgpuContributions.filter(
-        (c) => c.number !== amdgpuFeatured.number
-      ),
-    ]
-  : amdgpuContributions;
-const amdgpuMerged = amdgpuItems.filter((c) => c.status === "merged").length;
-const amdgpuOpen = amdgpuItems.filter((c) => c.status === "open").length;
 
 const reviewRequestsMerged = reviewRequests.filter(
   (r) => r.status === "merged"
@@ -225,114 +209,18 @@ export default function OpenSourcePage() {
         </div>
       </section>
 
-      {amdgpuItems.length > 0 && (
-        <section
-          id="amdgpu"
-          aria-labelledby="amdgpu-heading"
-          className="scroll-mt-20 border-b border-edge bg-surface"
-        >
-          <div className="mx-auto w-full max-w-6xl px-5 py-9 sm:px-8 md:py-11">
-            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 font-mono text-[10px] uppercase tracking-[0.22em]">
-              <p className="flex items-center gap-2 text-accent">
-                <span aria-hidden className="inline-block h-1.5 w-1.5 bg-accent" />
-                amdgpu · globalisel
-              </p>
-              <p className="text-faint">
-                {amdgpuItems.length} AMDGPU{" "}
-                {amdgpuItems.length === 1 ? "PR" : "PRs"}
-              </p>
-            </div>
-
-            <div className="mt-5 grid gap-7 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start lg:gap-14">
-              <div>
-                <h2
-                  id="amdgpu-heading"
-                  className="max-w-xl font-display text-2xl font-medium uppercase leading-[1.02] tracking-[-0.01em] text-balance sm:text-3xl"
-                >
-                  Latest <span className="text-accent">work</span>.
-                </h2>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-dim">
-                  LLVM&apos;s GlobalISel pipeline has to respect the GPU&apos;s
-                  split register file. I rebank constants consumed only by
-                  divergent phis into VGPRs, and I keep max/min → fmed3 combines
-                  from changing qNaN results when IEEE mode is off.
-                </p>
-              </div>
-
-              <div>
-                <p className="flex items-baseline justify-between gap-4 font-mono text-[9px] uppercase tracking-[0.18em] text-faint">
-                  <span>Upstream</span>
-                  <span>
-                    {amdgpuMerged} merged · {amdgpuOpen} in review
-                  </span>
-                </p>
-                <ol className="mt-2 border-t border-edge">
-                  {amdgpuItems.map((pr) => {
-                    const style = statusStyles[pr.status];
-                    const isFeatured = pr.number === amdgpuFeature.number;
-                    return (
-                      <li key={pr.number} className="border-b border-edge">
-                        <a
-                          href={pr.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`group grid grid-cols-[auto_1fr_auto] items-baseline gap-x-3 gap-y-1 py-3 ${
-                            isFeatured
-                              ? "border-l-2 border-accent bg-accent/[0.05] pl-3 pr-2"
-                              : ""
-                          }`}
-                        >
-                          <span className="flex flex-col items-start gap-1">
-                            <span className="font-mono text-[10px] text-faint">
-                              #{pr.number}
-                            </span>
-                            {isFeatured && (
-                              <span className="border border-accent/30 bg-accent/[0.08] px-1 py-0.5 font-mono text-[8px] uppercase tracking-[0.16em] text-accent">
-                                focus
-                              </span>
-                            )}
-                          </span>
-                          <span className="min-w-0">
-                            <span
-                              className={`block text-sm leading-snug transition-colors first-letter:uppercase group-hover:text-accent ${
-                                isFeatured ? "text-ink" : "text-dim"
-                              }`}
-                            >
-                              {pr.title}
-                            </span>
-                            {isFeatured && (
-                              <span className="mt-1 block text-xs leading-relaxed text-dim">
-                                {amdgpuFeature.blurb}
-                              </span>
-                            )}
-                          </span>
-                          <span
-                            className={`inline-flex shrink-0 items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.16em] ${style.text}`}
-                          >
-                            <span
-                              aria-hidden
-                              className={`h-1 w-1 rounded-full ${style.dot}`}
-                            />
-                            {style.label}
-                          </span>
-                        </a>
-                      </li>
-                    );
-                  })}
-                </ol>
-                <a
-                  href="https://github.com/llvm/llvm-project/pulls?q=is%3Apr+author%3AStarOne01+label%3Abackend%3AAMDGPU"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-flex min-h-[32px] items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-accent underline-offset-4 hover:underline"
-                >
-                  All AMDGPU pulls <span aria-hidden>↗</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
+      <section
+        id="also-upstream"
+        aria-label="Also upstream"
+        className="border-b border-edge bg-surface"
+      >
+        <div className="mx-auto w-full max-w-6xl px-5 py-8 sm:px-8">
+          <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-faint">
+            Also upstream
+          </p>
+          <UpstreamThreads />
+        </div>
+      </section>
 
       <nav aria-label="Jump to contribution group" className="border-b border-edge">
         <div className="mx-auto w-full max-w-6xl px-5 py-3 sm:px-8">
@@ -340,7 +228,7 @@ export default function OpenSourcePage() {
             {groupsWithItems.map((group) => (
               <li key={group.id} className="shrink-0">
                 <a
-                  href={group.id === "amdgpu" ? "#amdgpu" : `#group-${group.id}`}
+                  href={`#group-${group.id}`}
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-edge px-3 font-mono text-[9px] uppercase tracking-[0.16em] text-dim transition-colors hover:border-accent hover:text-accent"
                 >
                   {group.label}
@@ -362,7 +250,6 @@ export default function OpenSourcePage() {
       </nav>
 
       {contributionGroups.map((group) => {
-        if (group.id === "amdgpu") return null;
         const items = contributions.filter((c) => c.group === group.id);
         if (items.length === 0) return null;
         const groupMerged = items.filter((c) => c.status === "merged").length;

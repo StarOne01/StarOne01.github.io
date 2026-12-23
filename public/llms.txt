@@ -1,28 +1,35 @@
 # Prashanth T. (StarOne01)
 
-> Systems Engineer based in Coimbatore, Tamil Nadu, India. Works the gap between hardware and software: compilers, model inference, and the systems that make AI run efficiently on real silicon.
+> AI Compiler Engineer and LLVM GitHub org member based in Coimbatore, Tamil Nadu, India. Works on MLIR, AMDGPU GlobalISel, and NVPTX at the hardware-software boundary.
 
-Prashanth T. (@StarOne01) is a self-taught Systems Engineer and final-year Electrical & Electronics Engineering student. He started coding on a phone through Termux before owning a laptop, and now builds production clinical AI, contributes to LLVM, and is going deep on compiler internals and MLIR. Stack: Go, Python, C++ (favorite), TypeScript/Next.js, LLVM/MLIR, QLoRA, Qdrant.
+Prashanth T. (@StarOne01) is a self-taught AI Compiler Engineer and final-year Electrical & Electronics Engineering student. He started coding on a phone through Termux before owning a laptop. He is a member of the llvm GitHub organization with 37 merged pull requests across AMDGPU GlobalISel, MLIR SCF/Vector, NVPTX, X86, Clang, and libc. He also builds production clinical AI, local inference systems, and custom embeddings. Stack: Go, Python, C++ (favorite), TypeScript/Next.js, LLVM/MLIR, QLoRA, Qdrant.
+
+## Open source
+- [Open source log](https://starone01.me/opensource): LLVM pull requests, review activity, and AMDGPU GlobalISel focus
+- [Live pull request list](https://github.com/llvm/llvm-project/pulls?q=is%3Apr+author%3AStarOne01): Upstream llvm/llvm-project PRs by @StarOne01
+- [LLVM GitHub org](https://github.com/llvm): Member of the llvm GitHub organization
+- [LLVM Discourse RFC #91869](https://discourse.llvm.org/t/rfc-vector-should-vector-transfer-read-transfer-write-indices-be-treated-as-unsigned-non-negative/91869): RFC on treating Vector transfer indices as unsigned/non-negative
+- [LLVM Discourse profile](https://discourse.llvm.org/u/StarOne01): Community profile
 
 ## About
-- [Bio](https://starone01.me/#about): Final-year EEE student, Termux-to-production origin, now focused on MLIR and compiler internals
+- [Bio](https://starone01.me/#about): Final-year EEE student, Termux-to-production origin, focused on MLIR and compiler internals
 - [Expertise](https://starone01.me/#about): Compilers & LLVM, Local & On-device AI, ML Systems & Inference, Embeddings & Retrieval
 
 ## Work
 - [Selected work](https://starone01.me/#work): Medclara, MoviesLikeThis, Sherlock SFT
 - [MoviesLikeThis](https://movieslikethis.starone01.me): The films that stay with you. Same feeling, different film, matched by emotional experience, not genre
 - [Medclara](https://starone01.me/#work): Founding engineer, IndicConformer ASR plus fine-tuned Gemma for clinical notes, built solo
-- [MoviesLikeThis](https://movieslikethis.starone01.me): The films that stay with you. Same feeling, different film, matched by emotional experience, not genre
 - [PhraseNuX](https://github.com/StarOne01/PhraseNuX): Open-source C++ CLI password manager with AES encryption
 - [bfloat16](https://github.com/StarOne01/bfloat16): Lightweight C++ implementation of Google Brain's bfloat16 format
 - [GitHub profile](https://github.com/StarOne01): All open source code and contributions
 
 ## Experience
-- [Experience timeline](https://starone01.me/#experience): MoviesLikeThis, Software Development Agency, LLVM, primesoma, Medclara
+- [Experience timeline](https://starone01.me/#experience): LLVM, MoviesLikeThis, Software Development Agency, primesoma, Medclara
+- [LLVM](https://starone01.me/opensource): Open Source Contributor, member of the llvm GitHub org
 - [LinkedIn](https://www.linkedin.com/in/StarOne01/): Professional history and endorsements
 
 ## Stack
-- [Stack & tools](https://starone01.me/#stack): Go, Python, C++ (favorite), TypeScript/Next.js, LLVM/MLIR, local LLM inference, CUDA (in progress), SFT/QLoRA, ASR pipelines, embeddings, RAG, AWS, Qdrant
+- [Stack & tools](https://starone01.me/#stack): Go, Python, C++ (favorite), TypeScript/Next.js, LLVM, MLIR, Compilers, local inference, CUDA, SFT/QLoRA, ASR pipelines, embeddings, RAG, AWS, Qdrant
 
 ## Connect
 - [Email](mailto:ping@starone01.me): ping@starone01.me, best for serious inquiries

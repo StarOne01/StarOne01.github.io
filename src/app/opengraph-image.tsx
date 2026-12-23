@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 
 export const dynamic = 'force-static';
-export const alt = `${"Prashanth T."} (StarOne01), Systems Engineer`;
+export const alt = `${"Prashanth T."} (StarOne01), AI Compiler Engineer`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -72,7 +72,7 @@ export default async function Image() {
             }}
           >
             <span style={{ display: 'flex', width: 44, height: 2, background: '#8CFFC1' }} />
-            Systems engineer
+            AI compiler engineer
           </div>
           <div
             style={{
