@@ -22,13 +22,6 @@ const OUT = path.join(process.cwd(), "src/data/contribs.ts");
 
 const groups = [
   {
-    id: "amdgpu",
-    label: "LLVM · AMDGPU",
-    tag: "codegen:amdgpu",
-    blurb:
-      "GlobalISel register banking and NaN-correct floating-point combines for the AMDGPU backend.",
-  },
-  {
     id: "nvptx",
     label: "LLVM · NVPTX",
     tag: "codegen:nvptx",
@@ -41,6 +34,13 @@ const groups = [
     tag: "mlir:scf",
     blurb:
       "Loop peeling, canonicalization, and specialization in the structured control flow dialect.",
+  },
+  {
+    id: "amdgpu",
+    label: "LLVM · AMDGPU",
+    tag: "codegen:amdgpu",
+    blurb:
+      "GlobalISel register banking and NaN-correct floating-point combines for the AMDGPU backend.",
   },
   {
     id: "mlir",

@@ -14,7 +14,7 @@ export const llvmOrg = {
 } as const;
 
 export type ContributionStatus = "merged" | "open" | "closed";
-export type ContributionGroupId = "amdgpu" | "nvptx" | "scf" | "mlir" | "vector" | "x86" | "clang" | "libc" | "other";
+export type ContributionGroupId = "nvptx" | "scf" | "amdgpu" | "mlir" | "vector" | "x86" | "clang" | "libc" | "other";
 
 export type Contribution = {
   number: number;
@@ -26,9 +26,9 @@ export type Contribution = {
 };
 
 export const contributionGroups = [
-  { id: "amdgpu", label: "LLVM · AMDGPU", tag: "codegen:amdgpu", blurb: "GlobalISel register banking and NaN-correct floating-point combines for the AMDGPU backend." },
   { id: "nvptx", label: "LLVM · NVPTX", tag: "codegen:nvptx", blurb: "Rounding intrinsics for f16, bf16, f32, and f64, v2i32 bswap, and truncating stores." },
   { id: "scf", label: "MLIR · SCF", tag: "mlir:scf", blurb: "Loop peeling, canonicalization, and specialization in the structured control flow dialect." },
+  { id: "amdgpu", label: "LLVM · AMDGPU", tag: "codegen:amdgpu", blurb: "GlobalISel register banking and NaN-correct floating-point combines for the AMDGPU backend." },
   { id: "mlir", label: "MLIR · Core", tag: "mlir", blurb: "Cross-cutting MLIR changes and lowering fixes." },
   { id: "vector", label: "MLIR · Vector", tag: "mlir:vector", blurb: "Contraction and transpose lowering, VectorToSCF in-bounds checks, and mask verification." },
   { id: "x86", label: "LLVM · X86", tag: "codegen:x86", blurb: "_Float16 lowering for FABS, FNEG, and FCOPYSIGN." },
