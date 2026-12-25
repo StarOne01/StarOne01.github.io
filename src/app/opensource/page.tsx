@@ -155,14 +155,9 @@ export default function OpenSourcePage() {
           </h1>
 
           <p className="mt-6 max-w-xl text-base leading-relaxed text-dim sm:text-lg">
-            Current focus: AMDGPU GlobalISel. Register banking for divergent
-            phis and NaN-correct floating-point combines. Elsewhere in
-            llvm/llvm-project: MLIR loop peeling, vector lowering and masking,
-            NVPTX rounding intrinsics, Clang diagnostics, and the libc POSIX
-            docs.
-            {llvmOrg.member && " I'm a member of the llvm GitHub organization."}{" "}
-            I also review other contributors&apos; changes; every entry links to
-            the review.
+            Current focus: AMDGPU GlobalISel register banking and FP combines.
+            Also in llvm/llvm-project: MLIR loop peeling, vector lowering,
+            NVPTX, Clang, and libc. I also review other contributors&apos; PRs.
           </p>
 
           <dl className="mt-10 grid grid-cols-2 gap-px border border-edge bg-edge sm:grid-cols-4">
