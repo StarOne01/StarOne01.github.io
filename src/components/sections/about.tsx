@@ -21,22 +21,22 @@ export default function About() {
       </div>
 
       <div className="mt-16 md:mt-20">
-        <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.24em] text-faint">
+        <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.22em] text-faint">
           Capabilities
         </p>
         <ul className="divide-y divide-edge border-y border-edge">
           {expertise.map((area, i) => (
             <li
               key={area.title}
-              className="grid grid-cols-[auto_1fr] items-baseline gap-x-3 gap-y-2 py-6 md:grid-cols-[auto_1fr_1.3fr] md:gap-8 md:py-7"
+              className="grid grid-cols-[auto_1fr] items-baseline gap-x-3 gap-y-2 py-6 md:grid-cols-[auto_1fr_1.3fr] md:gap-8 md:py-8 lg:gap-10 lg:py-9"
             >
-              <span className="font-mono text-[11px] text-accent">
+              <span className="font-mono text-[11px] text-accent md:text-xs">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <h3 className="font-display text-xl font-medium tracking-tight text-ink md:text-2xl">
+              <h3 className="font-display text-xl font-medium tracking-tight text-ink md:text-2xl lg:text-3xl">
                 {area.title}
               </h3>
-              <p className="col-span-2 text-[15px] leading-relaxed text-dim md:col-span-1 md:text-sm">
+              <p className="col-span-2 text-[15px] leading-relaxed text-dim md:col-span-1 md:text-base md:leading-relaxed lg:text-[1.0625rem]">
                 {area.description}
               </p>
             </li>
