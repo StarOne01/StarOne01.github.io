@@ -253,6 +253,7 @@ const jsonLd = {
         site.socials.linkedin.href,
         site.socials.github.href,
         llvmDiscourseProfile,
+        site.blog,
       ],
     },
     {
@@ -353,6 +354,7 @@ export default function RootLayout({
         <link rel="me" href={site.socials.linkedin.href} />
         <link rel="me" href={site.socials.github.href} />
         <link rel="me" href={llvmDiscourseProfile} />
+        <link rel="me" href={site.blog} />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary" />
         <meta name="google-site-verification" content="M6nxCCzJ_3vuz-HM6P0E9M_uDE5wv1IgOT72IqJ5mGY" />
         <meta name="author" content={FULL_NAME} />

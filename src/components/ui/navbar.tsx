@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 import { site } from "@/data/site";
 import Icon from "@/components/ui/icon";
 
+type MenuItem = { label: string; href: string; external?: boolean };
+
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -14,14 +16,16 @@ export default function Nav() {
   const pathname = usePathname();
   const isHomePage = pathname === "/";
   const isOpenSource = pathname.startsWith("/opensource");
-  const menuItems = isHomePage
+  const menuItems: MenuItem[] = isHomePage
     ? [
         ...site.nav.map((item) => ({ label: item.label, href: `#${item.id}` })),
         { label: "PR log", href: "/opensource" },
+        { label: "Blog", href: site.blog, external: true },
       ]
     : [
         { label: "Home", href: "/" },
         { label: "Open Source", href: "/opensource" },
+        { label: "Blog", href: site.blog, external: true },
       ];
   const closeRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
@@ -122,6 +126,14 @@ export default function Nav() {
             >
               Open source
             </Link>
+            <a
+              href={site.blog}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden items-center font-mono text-[10px] uppercase tracking-[0.18em] text-dim transition-colors hover:text-accent sm:inline-flex"
+            >
+              Blog <span aria-hidden>↗</span>
+            </a>
             <button
               type="button"
               onClick={() => window.dispatchEvent(new CustomEvent("terminal:open"))}
@@ -190,13 +202,25 @@ export default function Nav() {
                     }`}
                   >
                     {item.label}
+                    {item.external && <span aria-hidden> ↗</span>}
                   </span>
                 </>
               );
 
               return (
                 <li key={item.href} className="border-b border-edge first:border-t">
-                  {isAnchor ? (
+                  {item.external ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={close}
+                      tabIndex={open ? 0 : -1}
+                      className="group flex min-h-[64px] items-baseline gap-4 py-4"
+                    >
+                      {inner}
+                    </a>
+                  ) : isAnchor ? (
                     <a
                       href={item.href}
                       onClick={close}

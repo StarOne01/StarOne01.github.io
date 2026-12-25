@@ -13,6 +13,7 @@ Prashanth T. (@StarOne01) is a self-taught AI Compiler Engineer and final-year E
 
 ## About
 - [Bio](https://starone01.me/#about): Final-year EEE student, Termux-to-production origin, focused on MLIR and compiler internals
+- [Blog](https://blog.starone01.me): Notes from the machine room on compilers, inference, numerics, and the systems underneath
 - [Expertise](https://starone01.me/#about): Compilers & LLVM, ML Systems & Local AI, Embeddings & Retrieval
 
 ## Work

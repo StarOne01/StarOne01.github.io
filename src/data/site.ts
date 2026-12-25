@@ -16,6 +16,7 @@ export const site = {
     "EE fundamentals. Production AI systems. LLVM.",
   ],
   email: "ping@starone01.me",
+  blog: "https://blog.starone01.me",
   socials: {
     email: { label: "Email", value: "ping@starone01.me", href: "mailto:ping@starone01.me" },
     linkedin: { label: "LinkedIn", value: "in/StarOne01", href: "https://www.linkedin.com/in/StarOne01/" },

@@ -5,10 +5,11 @@ import { cn } from "@/utils/cn";
 type CommandOutput = { kind: "in" | "out" | "err"; text: string };
 
 const commands: Record<string, string> = {
-  help: "available: about, work, stack, opensource, contact, whoami, ls, clear, sudo, exit",
+  help: "available: about, work, stack, blog, opensource, contact, whoami, ls, clear, sudo, exit",
   about: "Prashanth T. Systems Engineer. Coimbatore. Hardware-software gap: compilers, inference, and the systems underneath.",
   work: "Medclara (founding engineer, past) · MoviesLikeThis (live) · Sherlock SFT (fine-tuning).",
   stack: "Go · Python · C++ (favorite) · TypeScript · LLVM/MLIR · local inference · QLoRA · Docker",
+  blog: "https://blog.starone01.me · Notes from the machine room",
   contact: "ping@starone01.me  ·  linkedin.com/in/StarOne01  ·  github.com/StarOne01",
   opensource: "https://starone01.me/opensource · LLVM member; pull requests: MLIR, backends, Clang, libc",
   contribs: "https://starone01.me/opensource · LLVM member; pull requests: MLIR, backends, Clang, libc",

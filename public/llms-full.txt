@@ -5,6 +5,7 @@
 Prashanth T. (@StarOne01) is a self-taught AI Compiler Engineer based in Coimbatore, Tamil Nadu, India, and a final-year Electrical & Electronics Engineering student. He started coding on a phone through Termux before he owned a laptop. He is a member of the llvm GitHub organization with 37 merged pull requests across AMDGPU GlobalISel, MLIR SCF/Vector, NVPTX, X86, Clang, and libc. He has shipped a production multilingual clinical AI system, built a film recommendation engine on custom embeddings, and run original research into where and why language models fail on multilingual tasks. His work lives in the gap between hardware and software: compilers, model inference, and the systems that make AI run efficiently on real silicon.
 
 ## About
+- [Blog](https://blog.starone01.me): Notes from the machine room on compilers, inference, numerics, and the systems underneath
 - [About section](https://starone01.me/#about): Short bio, role, location, and areas of expertise
 - [Full bio](https://starone01.me/#about): Final-year EEE student, self-taught via Termux, ships production systems, works on MLIR and compiler internals
 - [Open Graph card](https://starone01.me/opengraph-image): 1200x630 preview used by search engines and chat apps

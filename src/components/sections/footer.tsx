@@ -11,6 +11,14 @@ export default function Footer() {
         >
           Open source
         </a>
+        <a
+          href={site.blog}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-[44px] items-center text-dim transition-colors hover:text-accent sm:min-h-0"
+        >
+          Blog <span aria-hidden>↗</span>
+        </a>
         <p className="hidden lg:block">Visuals AI-generated · Built with Next.js</p>
         <p>Coimbatore · India</p>
         <a
