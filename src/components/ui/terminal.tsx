@@ -90,7 +90,7 @@ export default function Terminal() {
               <span className="h-2.5 w-2.5 rounded-full bg-edge" />
               <span className="h-2.5 w-2.5 rounded-full bg-accent/70" />
             </div>
-            <span id={titleId} className="text-[10px] uppercase tracking-[0.2em] text-faint">
+            <span id={titleId} className="text-[11px] uppercase tracking-[0.22em] text-faint">
               starone01 · tty1
             </span>
             <button

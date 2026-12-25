@@ -9,9 +9,9 @@ export default function UpstreamThreads() {
           href={thread.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="group flex flex-col gap-2 bg-bg p-4 transition-colors hover:bg-raise sm:p-5"
+          className="group flex flex-col gap-2 bg-bg p-5 transition-colors hover:bg-raise sm:p-6"
         >
-          <span className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[9px] uppercase tracking-[0.18em] text-accent">
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
             <span>{thread.label}</span>
             <span
               aria-hidden
@@ -20,11 +20,11 @@ export default function UpstreamThreads() {
               ↗
             </span>
           </span>
-          <span className="text-sm leading-relaxed text-ink transition-colors group-hover:text-accent">
+          <span className="text-base leading-relaxed text-ink transition-colors group-hover:text-accent md:text-lg">
             {thread.title}
           </span>
-          <span className="text-xs leading-relaxed text-dim">{thread.note}</span>
-          <span className="mt-auto inline-flex items-center gap-2 pt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
+          <span className="text-base leading-relaxed text-dim md:text-lg">{thread.note}</span>
+          <span className="mt-auto inline-flex items-center gap-2 pt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
             {thread.cta}
             <span
               aria-hidden

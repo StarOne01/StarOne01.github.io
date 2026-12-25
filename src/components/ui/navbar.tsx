@@ -71,15 +71,35 @@ export default function Nav() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onChange = () => {
+      if (mq.matches) setOpen(false);
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
   // Scroll-spy: highlight the section currently in view.
   useEffect(() => {
-    if (!isHomePage) return;
+    if (!isHomePage) {
+      setActive("");
+      return;
+    }
     const ids = site.nav.map((item) => item.id);
+    const visible = new Map<string, number>();
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
+          if (entry.isIntersecting) {
+            visible.set(entry.target.id, entry.boundingClientRect.top);
+          } else {
+            visible.delete(entry.target.id);
+          }
         }
+        const next =
+          [...visible.entries()].sort((a, b) => a[1] - b[1])[0]?.[0] ?? "";
+        setActive(next);
       },
       { rootMargin: "-35% 0px -55% 0px" }
     );
@@ -93,6 +113,14 @@ export default function Nav() {
   const close = () => {
     setOpen(false);
     requestAnimationFrame(() => menuRef.current?.focus());
+  };
+
+  const isMenuItemCurrent = (item: MenuItem) => {
+    if (item.href.startsWith("#")) {
+      return isHomePage && active === item.href.slice(1);
+    }
+    if (item.external) return false;
+    return pathname === item.href || (item.href === "/opensource" && isOpenSource);
   };
 
   return (
@@ -116,30 +144,57 @@ export default function Nav() {
             StarOne01<span className="text-accent">_</span>
           </Link>
 
-          <div className="flex items-center gap-1 sm:gap-2">
-            <Link
-              href="/opensource"
-              aria-current={isOpenSource ? "page" : undefined}
-              className={`hidden items-center font-mono text-[10px] uppercase tracking-[0.18em] transition-colors hover:text-accent sm:inline-flex ${
-                isOpenSource ? "text-accent" : "text-dim"
-              }`}
-            >
-              Open source
-            </Link>
-            <a
-              href={site.blog}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden items-center font-mono text-[10px] uppercase tracking-[0.18em] text-dim transition-colors hover:text-accent sm:inline-flex"
-            >
-              Blog <span aria-hidden>↗</span>
-            </a>
+          <div className="flex items-center gap-1">
+            <div className="hidden items-center gap-0.5 lg:flex">
+              {menuItems.map((item) => {
+                const current = isMenuItemCurrent(item);
+                const linkClass = `inline-flex min-h-[44px] items-center rounded-full px-3 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors ${
+                  current ? "text-accent" : "text-dim hover:bg-raise hover:text-ink"
+                }`;
+                if (item.href.startsWith("#")) {
+                  return (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      aria-current={current ? "location" : undefined}
+                      className={linkClass}
+                    >
+                      {item.label}
+                    </a>
+                  );
+                }
+                if (item.external) {
+                  return (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={linkClass}
+                    >
+                      {item.label}
+                      <span aria-hidden className="ml-1">↗</span>
+                    </a>
+                  );
+                }
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={current ? "page" : undefined}
+                    className={linkClass}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </div>
             <button
               type="button"
               onClick={() => window.dispatchEvent(new CustomEvent("terminal:open"))}
               aria-label="Open terminal"
               tabIndex={awake ? 0 : -1}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full font-mono text-xs text-dim transition-colors hover:bg-raise hover:text-accent"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full font-mono text-[11px] text-dim transition-colors hover:bg-raise hover:text-accent"
             >
               &gt;_
             </button>
@@ -151,7 +206,7 @@ export default function Nav() {
               aria-controls="site-sidebar"
               onClick={() => (open ? close() : setOpen(true))}
               tabIndex={awake ? 0 : -1}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full px-3 font-mono text-[10px] uppercase tracking-[0.18em] text-ink transition-colors hover:bg-raise"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full px-3 font-mono text-[11px] uppercase tracking-[0.18em] text-ink transition-colors hover:bg-raise lg:hidden"
             >
               {open ? (
                 <XMarkIcon className="h-5 w-5" aria-hidden />
@@ -249,7 +304,7 @@ export default function Nav() {
           <a
             href={site.socials.email.href}
             tabIndex={open ? 0 : -1}
-            className="mt-8 inline-flex min-h-[52px] w-full items-center justify-center rounded-sm bg-accent font-mono text-[11px] uppercase tracking-[0.14em] text-black transition-colors hover:bg-ink"
+            className="mt-8 inline-flex min-h-[52px] w-full items-center justify-center rounded-sm bg-accent font-mono text-[11px] uppercase tracking-[0.18em] text-black transition-colors hover:bg-ink"
           >
             {site.email}
           </a>
@@ -276,7 +331,7 @@ export default function Nav() {
         </nav>
 
         <div className="flex items-center justify-between border-t border-edge py-3 pl-5 pr-3 sm:pl-6 sm:pr-4">
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-faint">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-faint">
             Coimbatore · India
           </p>
           <button

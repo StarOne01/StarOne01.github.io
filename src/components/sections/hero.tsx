@@ -24,7 +24,7 @@ export default function Hero() {
       </div>
 
       <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-5 pb-24 pt-28 sm:px-8">
-        <div className="flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.18em] text-ink/70 sm:text-[11px] sm:tracking-[0.22em]">
+        <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-ink/70">
           <span aria-hidden className="hidden h-1.5 w-1.5 animate-pulse bg-accent sm:inline-block" />
           <span>starone01.me / {currentYear}</span>
         </div>
@@ -38,7 +38,7 @@ export default function Hero() {
           <span aria-hidden className="animate-blink text-accent">_</span>
         </h1>
 
-        <p className="mt-6 max-w-xl text-pretty text-[17px] leading-relaxed text-ink/80 sm:max-w-2xl md:text-lg">
+        <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-ink/80 sm:max-w-2xl md:text-lg">
           {site.tagline}
         </p>
 
@@ -62,7 +62,7 @@ export default function Hero() {
       <a
         href="#about"
         aria-label="Scroll to the profile section"
-        className="absolute bottom-16 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 px-4 font-mono text-[9px] uppercase tracking-[0.22em] text-faint transition-colors hover:text-accent sm:hidden [@media(max-height:620px)]:hidden"
+        className="absolute bottom-16 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 px-4 font-mono text-[11px] uppercase tracking-[0.22em] text-faint transition-colors hover:text-accent sm:hidden [@media(max-height:620px)]:hidden"
       >
         Scroll
         <span

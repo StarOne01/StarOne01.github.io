@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {
-  contributionGroups,
   contributions,
   llvmOrg,
   reviewRequests,
@@ -15,19 +14,6 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
   year: "numeric",
   timeZone: "UTC",
 });
-
-const groupTag = new Map(
-  contributionGroups.map((group) => [group.id, group.tag])
-);
-
-function Tag({ label }: { label: string | undefined }) {
-  return (
-    <span className="inline-flex items-center gap-1.5 bg-accent px-2 py-1 font-mono text-[10px] font-semibold normal-case tracking-[0.04em] text-bg">
-      <span aria-hidden className="h-1.5 w-1.5 bg-bg" />
-      {label}
-    </span>
-  );
-}
 
 const statusStyles: Record<
   ContributionStatus,
@@ -87,7 +73,7 @@ export default function OpenSource() {
           description="Pull requests into llvm/llvm-project across AMDGPU GlobalISel, MLIR/SCF, and NVPTX, plus upstream RFCs and what I've been reviewing. The full trail lives on the open-source page."
         />
 
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-y border-edge py-3 font-mono text-[10px] uppercase tracking-[0.18em]">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-y border-edge py-3 font-mono text-[11px] uppercase tracking-[0.22em]">
           <p className="hidden flex-wrap items-center gap-x-5 gap-y-2 sm:flex">
             <span className="text-accent">{merged.length} merged</span>
             <span className="text-dim">{open.length} in review</span>
@@ -124,23 +110,21 @@ export default function OpenSource() {
                   href={pr.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group grid grid-cols-[1fr_auto] items-start gap-x-3 gap-y-2 py-4 sm:flex sm:gap-x-4 sm:gap-y-4 sm:py-4 md:gap-x-6 md:gap-y-6 md:py-5"
+                  className="group grid grid-cols-[1fr_auto] items-start gap-x-3 gap-y-2 py-5 sm:flex sm:gap-x-4 sm:gap-y-4 sm:py-5 md:gap-x-6 md:gap-y-6 md:py-6"
                 >
-                  <span className="order-1 mt-0.5 shrink-0 font-mono text-[10px] text-faint sm:order-none">
+                  <span className="order-1 mt-0.5 shrink-0 font-mono text-[11px] tracking-[0.18em] text-faint sm:order-none">
                     #{pr.number}
                   </span>
                   <span className="order-3 col-span-2 min-w-0 flex-1 sm:order-none sm:col-span-1">
-                    <span className="block text-sm leading-relaxed text-ink transition-colors group-hover:text-accent">
+                    <span className="block text-base leading-relaxed text-ink transition-colors group-hover:text-accent md:text-lg">
                       {pr.title}
                     </span>
-                    <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[9px] uppercase tracking-[0.18em] text-faint">
-                      <Tag label={groupTag.get(pr.group)} />
-                      <span aria-hidden>·</span>
+                    <span className="mt-1.5 block font-mono text-[11px] uppercase tracking-[0.18em] text-faint">
                       {dateFormat.format(new Date(`${pr.date}T00:00:00Z`))}
                     </span>
                   </span>
                   <span
-                    className={`order-2 inline-flex shrink-0 items-center gap-1.5 rounded-sm border px-2 py-1 font-mono text-[9px] uppercase tracking-[0.16em] sm:order-none ${style.box} ${style.text}`}
+                    className={`order-2 inline-flex shrink-0 items-center gap-1.5 rounded-sm border px-2 py-1 font-mono text-[11px] uppercase tracking-[0.16em] sm:order-none ${style.box} ${style.text}`}
                   >
                     <span
                       aria-hidden
@@ -155,7 +139,7 @@ export default function OpenSource() {
         </ol>
 
         <div className="mt-8">
-          <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-faint">
+          <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.22em] text-faint">
             Also upstream
           </p>
           <UpstreamThreads />

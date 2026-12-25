@@ -131,7 +131,7 @@ export default function OpenSourcePage() {
     <main id="main" tabIndex={-1}>
       <section className="border-b border-edge">
         <div className="mx-auto w-full max-w-6xl px-5 pb-12 pt-28 sm:px-8 sm:pb-16 sm:pt-36">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[11px] uppercase tracking-[0.2em] text-dim">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[11px] uppercase tracking-[0.22em] text-dim">
             <span aria-hidden className="inline-block h-1.5 w-1.5 bg-accent" />
             <span>upstream / llvm-project</span>
             {llvmOrg.member && (
@@ -151,7 +151,7 @@ export default function OpenSourcePage() {
             Sent <span className="text-accent">upstream</span>.
           </h1>
 
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-dim sm:text-lg">
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-dim md:text-lg">
             Current focus: AMDGPU GlobalISel register banking and FP combines.
             Also in llvm/llvm-project: MLIR loop peeling, vector lowering,
             NVPTX, Clang, and libc. I also review other contributors&apos; PRs.
@@ -165,11 +165,11 @@ export default function OpenSourcePage() {
               { label: "Total", value: contributions.length },
             ].map((stat) => (
               <div key={stat.label}>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-faint">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.22em] text-faint">
                   {stat.label}
                 </dt>
                 <dd
-                  className={`mt-1.5 font-display text-2xl font-medium leading-none tabular-nums ${
+                  className={`mt-1.5 font-display text-3xl font-medium leading-none tabular-nums ${
                     stat.accent ? "text-accent" : "text-ink"
                   }`}
                 >
@@ -179,7 +179,7 @@ export default function OpenSourcePage() {
             ))}
           </dl>
 
-          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-[11px] uppercase tracking-[0.16em]">
+          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-[11px] uppercase tracking-[0.18em]">
             <a
               href={contributionsSource}
               target="_blank"
@@ -199,7 +199,7 @@ export default function OpenSourcePage() {
         className="border-b border-edge bg-surface"
       >
         <div className="mx-auto w-full max-w-6xl px-5 py-8 sm:px-8">
-          <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-faint">
+          <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.22em] text-faint">
             Also upstream
           </p>
           <UpstreamThreads />
@@ -213,7 +213,7 @@ export default function OpenSourcePage() {
               <li key={group.id} className="shrink-0">
                 <a
                   href={`#group-${group.id}`}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-edge px-3 font-mono text-[9px] uppercase tracking-[0.16em] text-dim transition-colors hover:border-accent hover:text-accent"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-edge px-3.5 font-mono text-[11px] uppercase tracking-[0.18em] text-dim transition-colors hover:border-accent hover:text-accent"
                 >
                   {group.label}
                   <span className="text-faint">({group.count})</span>
@@ -223,7 +223,7 @@ export default function OpenSourcePage() {
             <li key="reviews" className="shrink-0">
               <a
                 href="#review-requests"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-edge px-3 font-mono text-[9px] uppercase tracking-[0.16em] text-dim transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-edge px-3.5 font-mono text-[11px] uppercase tracking-[0.18em] text-dim transition-colors hover:border-accent hover:text-accent"
               >
                 Requested
                 <span className="text-faint">({reviewRequests.length})</span>
@@ -248,11 +248,11 @@ export default function OpenSourcePage() {
               <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
                 <h2
                   id={`group-${group.id}`}
-                  className="font-display text-2xl font-medium tracking-tight text-ink"
+                  className="font-display text-xl font-medium tracking-tight text-ink md:text-2xl lg:text-3xl"
                 >
                   {group.label}
                 </h2>
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-faint">
+                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-faint">
                   {items.length} {items.length === 1 ? "change" : "changes"}
                   <span aria-hidden className="px-1.5 text-accent/70">
                     ·
@@ -261,7 +261,7 @@ export default function OpenSourcePage() {
                 </p>
               </div>
 
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-dim">
+              <p className="mt-2 max-w-xl text-base leading-relaxed text-dim md:text-lg">
                 {group.blurb}
               </p>
 
@@ -274,19 +274,19 @@ export default function OpenSourcePage() {
                         href={pr.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex flex-col gap-1.5 py-4 sm:grid sm:grid-cols-[7rem_1fr_auto] sm:items-baseline sm:gap-5"
+                        className="group flex flex-col gap-1.5 py-5 sm:grid sm:grid-cols-[7rem_1fr_auto] sm:items-baseline sm:gap-5"
                       >
                         <span className="flex items-center justify-between gap-3 sm:contents">
                           <time
                             dateTime={pr.date}
-                            className="font-mono text-[10px] uppercase tracking-[0.16em] text-faint sm:order-1"
+                            className="font-mono text-[11px] uppercase tracking-[0.18em] text-faint sm:order-1"
                           >
                             {formatDate(pr.date)}
                           </time>
 
                           <span className="flex items-center gap-3 sm:order-3">
                             <span
-                              className={`inline-flex items-center gap-1.5 rounded-sm border px-2 py-1 font-mono text-[9px] uppercase tracking-[0.16em] ${style.box} ${style.text}`}
+                              className={`inline-flex items-center gap-1.5 rounded-sm border px-2 py-1 font-mono text-[11px] uppercase tracking-[0.16em] ${style.box} ${style.text}`}
                             >
                               <span
                                 aria-hidden
@@ -303,8 +303,8 @@ export default function OpenSourcePage() {
                           </span>
                         </span>
 
-                        <span className="flex min-w-0 items-baseline gap-2 text-sm leading-relaxed text-dim transition-colors group-hover:text-ink sm:order-2">
-                          <span className="shrink-0 font-mono text-[11px] text-faint">
+                        <span className="flex min-w-0 items-baseline gap-2 text-base leading-relaxed text-dim transition-colors group-hover:text-ink sm:order-2 md:text-lg">
+                          <span className="shrink-0 font-mono text-[11px] tracking-[0.18em] text-faint">
                             #{pr.number}
                           </span>
                           <span>{pr.title}</span>
@@ -327,17 +327,17 @@ export default function OpenSourcePage() {
         <div className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 md:py-16">
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
                 // review requests
               </p>
               <h2
                 id="review-requests-heading"
-                className="mt-3 font-display text-2xl font-medium tracking-tight text-ink"
+                className="mt-3 font-display text-xl font-medium tracking-tight text-ink md:text-2xl lg:text-3xl"
               >
                 Reviews PRs
               </h2>
             </div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-faint">
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-faint">
               {reviewRequests.length} requests
               <span aria-hidden className="px-1.5 text-accent/70">
                 ·
@@ -350,7 +350,7 @@ export default function OpenSourcePage() {
             </p>
           </div>
 
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-dim">
+          <p className="mt-2 max-w-xl text-base leading-relaxed text-dim md:text-lg">
             Pull requests by other contributors where my review was requested in
             llvm/llvm-project. Status reflects the PR today.
           </p>
@@ -364,29 +364,29 @@ export default function OpenSourcePage() {
                     href={request.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group grid grid-cols-[1fr_auto] gap-x-4 gap-y-1.5 py-4 sm:grid-cols-[6.5rem_1fr_auto_auto] sm:items-baseline sm:gap-5"
+                    className="group grid grid-cols-[1fr_auto] gap-x-4 gap-y-1.5 py-5 sm:grid-cols-[6.5rem_1fr_auto_auto] sm:items-baseline sm:gap-5"
                   >
                     <time
                       dateTime={request.date}
-                      className="order-1 font-mono text-[10px] uppercase tracking-[0.16em] text-faint sm:order-none"
+                      className="order-1 font-mono text-[11px] uppercase tracking-[0.18em] text-faint sm:order-none"
                     >
                       {formatDate(request.date)}
                     </time>
 
-                    <span className="order-3 col-span-2 flex min-w-0 items-baseline gap-2 text-sm leading-relaxed text-dim transition-colors group-hover:text-ink sm:order-none sm:col-span-1">
-                      <span className="shrink-0 font-mono text-[11px] text-faint">
+                    <span className="order-3 col-span-2 flex min-w-0 items-baseline gap-2 text-base leading-relaxed text-dim transition-colors group-hover:text-ink sm:order-none sm:col-span-1 md:text-lg">
+                      <span className="shrink-0 font-mono text-[11px] tracking-[0.18em] text-faint">
                         #{request.number}
                       </span>
                       <span>{request.title}</span>
                     </span>
 
-                    <span className="order-4 font-mono text-[10px] text-faint sm:order-none">
+                    <span className="order-4 font-mono text-[11px] tracking-[0.18em] text-faint sm:order-none">
                       @{request.author}
                     </span>
 
                     <span className="order-2 justify-self-end sm:order-none sm:justify-self-start">
                       <span
-                        className={`inline-flex items-center gap-1.5 rounded-sm border px-2 py-1 font-mono text-[9px] uppercase tracking-[0.16em] ${style.box} ${style.text}`}
+                        className={`inline-flex items-center gap-1.5 rounded-sm border px-2 py-1 font-mono text-[11px] uppercase tracking-[0.16em] ${style.box} ${style.text}`}
                       >
                         <span
                           aria-hidden
@@ -405,7 +405,7 @@ export default function OpenSourcePage() {
             href={reviewRequestsSource}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 inline-flex min-h-[44px] items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-accent underline-offset-4 hover:underline"
+            className="mt-8 inline-flex min-h-[44px] items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-accent underline-offset-4 hover:underline"
           >
             Review activity on GitHub <span aria-hidden>↗</span>
           </a>
@@ -414,10 +414,10 @@ export default function OpenSourcePage() {
 
       <section>
         <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8">
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
             // the rest of it
           </p>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-dim">
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-dim md:text-lg">
             This page is a snapshot. GitHub keeps the live record, including
             review threads and the commits that landed.
           </p>
@@ -425,7 +425,7 @@ export default function OpenSourcePage() {
             href={contributionsSource}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 inline-flex min-h-[48px] items-center gap-2 rounded-sm border border-edge px-6 font-mono text-[11px] uppercase tracking-[0.18em] text-ink transition-colors hover:border-accent hover:text-accent"
+            className="mt-6 inline-flex min-h-[52px] items-center gap-2 rounded-sm border border-edge px-7 font-mono text-[11px] uppercase tracking-[0.18em] text-ink transition-colors hover:border-accent hover:text-accent"
           >
             All pull requests
             <span aria-hidden>↗</span>

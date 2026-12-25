@@ -18,21 +18,21 @@ export default function Experience() {
       <ol className="border-t border-edge">
         {experience.map((item) => (
           <li key={item.company} className="border-b border-edge">
-            <div className="flex gap-4 py-6 md:gap-8 md:py-7">
+            <div className="flex gap-4 py-6 md:gap-8 md:py-8 lg:py-9">
               <span
                 className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${dot[item.status]}`}
                 aria-hidden
               />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                  <h3 className="font-display text-xl font-medium tracking-tight text-ink md:text-2xl">
+                  <h3 className="font-display text-xl font-medium tracking-tight text-ink md:text-2xl lg:text-3xl">
                     {item.role} <span className="text-faint">/</span> {item.company}
                   </h3>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-faint">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-faint">
                     {item.period} <span className="text-accent/70">· {item.status}</span>
                   </span>
                 </div>
-                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-dim">
+                <p className="mt-2 max-w-2xl text-base leading-relaxed text-dim md:text-lg">
                   {item.description}{" "}
                   {item.href && (
                     <a
@@ -45,7 +45,7 @@ export default function Experience() {
                       {item.linkLabel ?? "Visit"}
                       <Icon
                         name={item.href.startsWith("http") ? "external" : "arrow"}
-                        className="mb-0.5 ml-1 inline h-3.5 w-3.5"
+                        className="mb-0.5 ml-1 inline h-4 w-4"
                         aria-hidden
                       />
                     </a>
