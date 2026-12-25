@@ -13,11 +13,15 @@ Prashanth T. (@StarOne01) is a self-taught AI Compiler Engineer and final-year E
 
 ## About
 - [Bio](https://starone01.me/#about): Final-year EEE student, Termux-to-LLVM origin, focused on MLIR and compiler internals
-- [Blog](https://blog.starone01.me): Notes from the machine room on compilers, inference, numerics, and the systems underneath
 - [Expertise](https://starone01.me/#about): Compilers & LLVM, ML Systems & Local AI, Embeddings & Retrieval
 
+## Writing
+- [Blog](https://blog.starone01.me): Notes from the machine room on compilers, inference, numerics, and the systems underneath
+- [bfloat16: 16 bits, same range](https://blog.starone01.me/posts/bfloat16-16-bits-same-range/): Why ML hardware counts in bfloat16, and what gets lost when you truncate an fp32
+- [Building this blog](https://blog.starone01.me/posts/building-this-blog/): A static Next.js site, Markdown files in git, and why this ships as plain HTML
+
 ## Work
-- [Selected work](https://starone01.me/#work): MoviesLikeThis, Sherlock SFT
+- [Selected work](https://starone01.me/#work): MoviesLikeThis, Sherlock SFT, bfloat16
 - [MoviesLikeThis](https://movieslikethis.starone01.me): The films that stay with you. Same feeling, different film, matched by emotional experience, not genre
 - [Sherlock SFT](https://starone01.me/#work): Character-consistent language model via supervised fine-tuning; debugged a QLoRA NaN loss to root cause
 - [PhraseNuX](https://github.com/StarOne01/PhraseNuX): Open-source C++ CLI password manager with AES encryption
@@ -42,3 +46,5 @@ Prashanth T. (@StarOne01) is a self-taught AI Compiler Engineer and final-year E
 - [Robots](https://starone01.me/robots.txt): Crawler directives
 - [Web manifest](https://starone01.me/manifest.webmanifest): PWA manifest
 - [Full LLM reference](https://starone01.me/llms-full.txt): Detailed reference for LLM ingestion
+- [Blog LLM summary](https://blog.starone01.me/llms.txt): Machine-readable summary of the blog
+- [Blog full reference](https://blog.starone01.me/llms-full.txt): Full blog post text and metadata
