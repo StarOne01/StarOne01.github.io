@@ -334,7 +334,7 @@ export default function OpenSourcePage() {
                 id="review-requests-heading"
                 className="mt-3 font-display text-2xl font-medium tracking-tight text-ink"
               >
-                Requested my review.
+                Reviews PRs
               </h2>
             </div>
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-faint">
