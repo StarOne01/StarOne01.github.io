@@ -130,8 +130,8 @@ export default function OpenSourcePage() {
   return (
     <main id="main" tabIndex={-1}>
       <section className="border-b border-edge">
-        <div className="mx-auto w-full max-w-6xl px-5 pb-14 pt-28 sm:px-8 sm:pb-20 sm:pt-36">
-          <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-dim">
+        <div className="mx-auto w-full max-w-6xl px-5 pb-12 pt-28 sm:px-8 sm:pb-16 sm:pt-36">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[11px] uppercase tracking-[0.2em] text-dim">
             <span aria-hidden className="inline-block h-1.5 w-1.5 bg-accent" />
             <span>upstream / llvm-project</span>
             {llvmOrg.member && (
@@ -139,40 +139,37 @@ export default function OpenSourcePage() {
                 href={llvmOrg.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-sm border border-accent/30 bg-accent/[0.06] px-2.5 text-[9px] tracking-[0.16em] text-accent transition-colors hover:border-accent sm:min-h-0 sm:px-2 sm:py-1"
+                className="text-accent underline-offset-4 transition-colors hover:underline"
               >
-                <span
-                  aria-hidden
-                  className="h-1 w-1 rounded-full bg-accent"
-                />
-                {llvmOrg.name} org member
+                <span aria-hidden className="text-faint">· </span>
+                {llvmOrg.name} GitHub org member
               </a>
             )}
           </div>
 
-          <h1 className="mt-6 max-w-3xl font-display text-[clamp(2.6rem,7vw,5.2rem)] font-semibold uppercase leading-[0.95] tracking-[-0.03em]">
+          <h1 className="mt-6 max-w-3xl font-display text-[clamp(2.6rem,7vw,5rem)] font-semibold uppercase leading-[0.95] tracking-[-0.03em]">
             Sent <span className="text-accent">upstream</span>.
           </h1>
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-dim sm:text-lg">
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-dim sm:text-lg">
             Current focus: AMDGPU GlobalISel register banking and FP combines.
             Also in llvm/llvm-project: MLIR loop peeling, vector lowering,
             NVPTX, Clang, and libc. I also review other contributors&apos; PRs.
           </p>
 
-          <dl className="mt-10 grid grid-cols-2 gap-px border border-edge bg-edge sm:grid-cols-4">
+          <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 border-y border-edge py-5 sm:grid-cols-4 sm:gap-x-8 sm:py-6">
             {[
               { label: "Merged", value: merged, accent: true },
               { label: "In review", value: open },
               { label: "Closed", value: closed },
               { label: "Total", value: contributions.length },
             ].map((stat) => (
-              <div key={stat.label} className="bg-bg px-4 py-5">
-                <dt className="font-mono text-[9px] uppercase tracking-[0.2em] text-faint">
+              <div key={stat.label}>
+                <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-faint">
                   {stat.label}
                 </dt>
                 <dd
-                  className={`mt-2 font-display text-3xl font-medium tabular-nums ${
+                  className={`mt-1.5 font-display text-2xl font-medium leading-none tabular-nums ${
                     stat.accent ? "text-accent" : "text-ink"
                   }`}
                 >
@@ -182,22 +179,14 @@ export default function OpenSourcePage() {
             ))}
           </dl>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-[10px] uppercase tracking-[0.18em]">
+          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-[11px] uppercase tracking-[0.16em]">
             <a
               href={contributionsSource}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center text-accent underline-offset-4 hover:underline"
+              className="inline-flex min-h-[44px] items-center text-accent underline-offset-4 hover:underline sm:min-h-0"
             >
               Live pull request list <span aria-hidden>↗</span>
-            </a>
-            <a
-              href="https://github.com/llvm/llvm-project"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center text-dim transition-colors hover:text-accent"
-            >
-              llvm/llvm-project <span aria-hidden>↗</span>
             </a>
             <span className="text-faint">{range}</span>
           </div>
