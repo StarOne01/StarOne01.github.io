@@ -7,13 +7,13 @@ export const site = {
   location: "Coimbatore, Tamil Nadu",
   bio: [
     "I'm Prashanth (StarOne01), a final-year EEE student working the gap between hardware and software: compilers, inference, and the systems that make AI run on real silicon. Self-taught, starting on a phone through Termux before I ever owned a laptop.",
-    "Since then: a production multilingual clinical AI system, LLVM GitHub org membership with merged AMDGPU GlobalISel, NVPTX, and MLIR work, a film engine on custom embeddings, and multilingual LLM research. Now working where MLIR, vector lowering, and GPU backends meet real hardware.",
+    "Since then: LLVM GitHub org membership with merged AMDGPU GlobalISel, NVPTX, and MLIR work, a film engine on custom embeddings, and multilingual LLM research. Now working where MLIR, vector lowering, and GPU backends meet real hardware.",
   ],
   tagline: "AI compiler engineer building at the intersection of hardware and AI.",
   typingLines: [
     "AI compiler engineer building at the intersection of hardware and AI.",
     "Compilers, embeddings, and the systems underneath them.",
-    "EE fundamentals. Production AI systems. LLVM.",
+    "EE fundamentals. Compilers and inference. LLVM.",
   ],
   email: "ping@starone01.me",
   blog: "https://blog.starone01.me",
@@ -79,29 +79,12 @@ export const experience: readonly ExperienceItem[] = [
       "The films that stay with you. Not “more sci-fi.” Not “another action movie.” Same feeling, different film: matched by emotional experience, not genre.",
   },
   {
-    role: "Founder",
-    company: "Software Development Agency",
-    period: "Past",
-    status: "past" as const,
-    href: "https://softwares.primesoma.com",
-    description:
-      "Coimbatore-based agency that funded other ventures. High-end web projects, custom AI agent systems (WhatsApp bots), and enterprise software for real estate, studios, and manufacturing.",
-  },
-  {
-    role: "Founder",
-    company: "primesoma",
+    role: "Earlier",
+    company: "Founder & Founding Engineer",
     period: "Past",
     status: "past" as const,
     description:
-      "Vertically integrated wellness ecosystem, food, groceries, farms, fitness, health. Owning the entire stack end-to-end.",
-  },
-  {
-    role: "Founding Engineer",
-    company: "Medclara",
-    period: "Past",
-    status: "past" as const,
-    description:
-      "Founding engineer and technical lead. IndicConformer ASR plus a fine-tuned Gemma model for clinical notes, covering architecture, infra, and compliance solo.",
+      "Founded a software development agency and primesoma (wellness). Founding engineer at Medclara, building a production multilingual clinical AI system with IndicConformer ASR and a fine-tuned Gemma model for clinical notes.",
   },
 ] as const;
 
@@ -122,12 +105,6 @@ export type WorkItem = {
 };
 
 export const featuredWork: readonly WorkItem[] = [
-  {
-    name: "Medclara",
-    tag: "Clinical AI · Founding Engineer",
-    description:
-      "Voice-first multilingual clinical documentation. IndicConformer for speech recognition with a fine-tuned Gemma model for clinical note generation, covering architecture, infra, and compliance solo.",
-  },
   {
     name: "MoviesLikeThis",
     tag: "Embeddings · Full Stack",

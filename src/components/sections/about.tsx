@@ -13,7 +13,7 @@ export default function About() {
       <div className="grid gap-10 md:gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
         <p className="text-pretty border-l border-accent/40 pl-5 font-display text-2xl leading-tight tracking-tight text-ink sm:pl-6 sm:text-3xl">
           Final-year EEE student, self-taught from a phone via Termux, now building
-          compilers, inference, and production AI.
+          compilers, inference, and ML systems.
         </p>
         <p className="max-w-2xl text-pretty text-base leading-relaxed text-dim md:text-lg lg:max-w-none lg:border-l lg:border-edge lg:pl-10">
           {site.bio[1]}
