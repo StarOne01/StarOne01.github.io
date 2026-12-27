@@ -1,7 +1,7 @@
 export const currentYear = new Date().getFullYear();
 
 export const site = {
-  name: "Prashanth T.",
+  name: "Prashanth T",
   handle: "StarOne01",
   role: "AI Compiler Engineer",
   location: "Coimbatore, Tamil Nadu",

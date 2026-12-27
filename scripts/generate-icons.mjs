@@ -67,7 +67,7 @@ function buildSvg({ maskable = false } = {}) {
     ? `<g transform="translate(${C / 2} ${C / 2}) scale(0.84) translate(${-C / 2} ${-C / 2})">${mark}</g>`
     : mark;
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${C}" height="${C}" viewBox="0 0 ${C} ${C}" role="img" aria-label="Prashanth T. · 01 mark">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${C}" height="${C}" viewBox="0 0 ${C} ${C}" role="img" aria-label="Prashanth T · 01 mark">
 <defs>
 <radialGradient id="glow" cx="0.78" cy="0.8" r="0.72">
 <stop offset="0" stop-color="${ACCENT}" stop-opacity="0.26"/>

@@ -6,7 +6,7 @@ type CommandOutput = { kind: "in" | "out" | "err"; text: string };
 
 const commands: Record<string, string> = {
   help: "available: about, work, stack, blog, opensource, contact, whoami, ls, clear, sudo, exit",
-  about: "Prashanth T. Systems Engineer. Coimbatore. Hardware-software gap: compilers, inference, and the systems underneath.",
+  about: "Prashanth T Systems Engineer. Coimbatore. Hardware-software gap: compilers, inference, and the systems underneath.",
   work: "LLVM upstream (ongoing) · MoviesLikeThis (live) · earlier: agency founder, primesoma, Medclara.",
   stack: "Go · Python · C++ (favorite) · TypeScript · LLVM/MLIR · local inference · QLoRA · Docker",
   blog: "https://blog.starone01.me · Notes from the machine room",

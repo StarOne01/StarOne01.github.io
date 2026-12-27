@@ -1,6 +1,6 @@
 # starone01.me
 
-Source for [starone01.me](https://starone01.me), the portfolio and upstream log of Prashanth T. (@StarOne01). Current focus: AMDGPU GlobalISel, MLIR SCF/Vector, and NVPTX. See the [open-source log](https://starone01.me/opensource).
+Source for [starone01.me](https://starone01.me), the portfolio and upstream log of Prashanth T (@StarOne01). Current focus: AMDGPU GlobalISel, MLIR SCF/Vector, and NVPTX. See the [open-source log](https://starone01.me/opensource).
 
 Built with Next.js, TypeScript, and Tailwind. Static export to GitHub Pages.
 

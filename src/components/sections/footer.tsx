@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="border-t border-edge" role="contentinfo">
       <div className="mx-auto flex w-full max-w-7xl flex-col px-4 pb-24 pt-4 font-mono text-[10px] uppercase tracking-[0.1em] text-faint sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-6 sm:px-8 sm:pb-28 sm:pt-8 sm:text-[11px] sm:tracking-[0.2em]">
         <div className="flex items-center justify-between gap-4 sm:contents">
-          <p className="sm:order-1">© {currentYear} Prashanth T.</p>
+          <p className="sm:order-1">© {currentYear} Prashanth T</p>
           <p className="sm:order-5">Coimbatore · India</p>
         </div>
         <div className="flex items-center justify-between gap-4 sm:contents">

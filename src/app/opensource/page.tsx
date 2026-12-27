@@ -19,10 +19,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/opensource" },
   openGraph: {
     type: "website",
-    title: "Open source · Prashanth T.",
+    title: "Open source · Prashanth T",
     description: `LLVM GitHub org member (${mergedCount} merged PRs) working on AMDGPU GlobalISel, MLIR loop peeling, and NVPTX, plus MLIR Vector RFC #91869.`,
     url: "/opensource",
-    siteName: "Prashanth T., Portfolio",
+    siteName: "Prashanth T, Portfolio",
     locale: "en_US",
     images: [
       {
@@ -30,13 +30,13 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: "image/png",
-        alt: "Sent upstream: Prashanth T.'s pull requests into llvm/llvm-project across AMDGPU, MLIR, NVPTX, X86, Clang, and libc.",
+        alt: "Sent upstream: Prashanth's pull requests into llvm/llvm-project across AMDGPU, MLIR, NVPTX, X86, Clang, and libc.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Open source · Prashanth T.",
+    title: "Open source · Prashanth T",
     description: `LLVM GitHub org member (${mergedCount} merged PRs) working on AMDGPU GlobalISel, MLIR loop peeling, and NVPTX, plus MLIR Vector RFC #91869.`,
     creator: "@StarOne01",
     images: [
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: "image/png",
-        alt: "Sent upstream: Prashanth T.'s pull requests into llvm/llvm-project across AMDGPU, MLIR, NVPTX, X86, Clang, and libc.",
+        alt: "Sent upstream: Prashanth T's pull requests into llvm/llvm-project across AMDGPU, MLIR, NVPTX, X86, Clang, and libc.",
       },
     ],
   },

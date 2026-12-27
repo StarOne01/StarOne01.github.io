@@ -1,8 +1,8 @@
-# Prashanth T. (StarOne01)
+# Prashanth T (StarOne01)
 
 > AI Compiler Engineer and LLVM GitHub org member based in Coimbatore, Tamil Nadu, India. Works on MLIR, AMDGPU GlobalISel, and NVPTX at the hardware-software boundary.
 
-Prashanth T. (@StarOne01) is a self-taught AI Compiler Engineer and final-year Electrical & Electronics Engineering student. He started coding on a phone through Termux before owning a laptop. He is a member of the llvm GitHub organization with 37 merged pull requests across AMDGPU GlobalISel, MLIR SCF/Vector, NVPTX, X86, Clang, and libc. He also builds local inference systems and custom embeddings. Stack: Go, Python, C++ (favorite), TypeScript/Next.js, LLVM/MLIR, QLoRA, Qdrant.
+Prashanth T (@StarOne01) is a self-taught AI Compiler Engineer and final-year Electrical & Electronics Engineering student. He started coding on a phone through Termux before owning a laptop. He is a member of the llvm GitHub organization with 37 merged pull requests across AMDGPU GlobalISel, MLIR SCF/Vector, NVPTX, X86, Clang, and libc. He also builds local inference systems and custom embeddings. Stack: Go, Python, C++ (favorite), TypeScript/Next.js, LLVM/MLIR, QLoRA, Qdrant.
 
 ## Open source
 - [Open source log](https://starone01.me/opensource): LLVM pull requests, review activity, and AMDGPU GlobalISel focus

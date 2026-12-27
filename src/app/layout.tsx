@@ -15,7 +15,7 @@ const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" }
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 const SITE_URL = "https://starone01.me";
-const FULL_NAME = "Prashanth T.";
+const FULL_NAME = "Prashanth T";
 const MERGED_PRS = contributions.filter((c) => c.status === "merged").length;
 const SEO_TITLE = `Prashanth T (@${site.handle}) · AI Compiler Engineer | LLVM & MLIR`;
 const SEO_DESCRIPTION = `Prashanth T (@${site.handle}) is an AI compiler engineer and LLVM GitHub org member working on MLIR, AMDGPU GlobalISel, and NVPTX.`;
@@ -243,7 +243,7 @@ const jsonLd = {
       "@id": `${SITE_URL}#website`,
       url: SITE_URL,
       name: `${FULL_NAME}, Portfolio`,
-      description: `Personal portfolio of Prashanth T. (${site.handle}), AI Compiler Engineer and LLVM GitHub org member based in Coimbatore, India.`,
+      description: `Personal portfolio of Prashanth T (${site.handle}), AI Compiler Engineer and LLVM GitHub org member based in Coimbatore, India.`,
       inLanguage: "en-US",
       author: { "@id": `${SITE_URL}#person` },
       publisher: { "@id": `${SITE_URL}#person` },
