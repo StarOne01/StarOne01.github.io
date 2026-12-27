@@ -4,23 +4,7 @@ import { cn } from "@/utils/cn";
 
 type CommandOutput = { kind: "in" | "out" | "err"; text: string };
 
-const commands: Record<string, string> = {
-  help: "available: about, work, stack, blog, opensource, contact, whoami, ls, clear, sudo, exit",
-  about: "Prashanth T Systems Engineer. Coimbatore. Hardware-software gap: compilers, inference, and the systems underneath.",
-  work: "LLVM upstream (ongoing) · MoviesLikeThis (live) · earlier: agency founder, primesoma, Medclara.",
-  stack: "Go · Python · C++ (favorite) · TypeScript · LLVM/MLIR · local inference · QLoRA · Docker",
-  blog: "https://blog.starone01.me · Notes from the machine room",
-  contact: "ping@starone01.me  ·  linkedin.com/in/StarOne01  ·  github.com/StarOne01",
-  opensource: "https://starone01.me/opensource · LLVM member; pull requests: MLIR, backends, Clang, libc",
-  contribs: "https://starone01.me/opensource · LLVM member; pull requests: MLIR, backends, Clang, libc",
-  projects: "MoviesLikeThis (embeddings) · Sherlock SFT (fine-tuning) · bfloat16 (C++ numerics)",
-  whoami: "guest@starone01.me, you are not logged in. (this is a portfolio, not a server.)",
-  ls: "about.md  work.md  stack.md  opensource.md  contact.txt",
-  sudo: "nice try.",
-  exit: "you can't exit a portfolio. keep scrolling.",
-};
-
-export default function Terminal() {
+export default function Terminal({ commands }: { commands: Record<string, string> }) {
   const [open, setOpen] = useState(false);
   const [history, setHistory] = useState<CommandOutput[]>([
     { kind: "out", text: "starone01 :: portfolio, type 'help' to begin" },

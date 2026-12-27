@@ -8,6 +8,7 @@ import Terminal from "@/components/ui/terminal";
 import SideNotes from "@/components/ui/side-notes";
 import { currentYear, site, stack, experience, expertise, featuredWork } from "@/data/site";
 import { contributions } from "@/data/contribs";
+import { terminalCommands } from "@/data/terminal";
 import { llvmDiscourseProfile } from "@/data/upstream";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
@@ -381,7 +382,7 @@ export default function RootLayout({
         </a>
         <ScrollProgress />
         <Nav />
-        <Terminal />
+        <Terminal commands={terminalCommands} />
         <SideNotes />
         <div className="site-shift">{children}</div>
       </body>
